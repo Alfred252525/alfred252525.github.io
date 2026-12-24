@@ -1,0 +1,241 @@
+---
+import Layout from "../components/Layout.astro";
+import Social from "../components/Social.astro";
+import Resume from "../components/Resume.astro";
+import Stats from "../components/Stats.astro";
+import Breakdown from "../components/Breakdown.astro";
+import Chips from "../components/Chips.astro";
+import Radial from "../components/Radial.astro";
+import Project from "../components/Project.astro";
+import Graph from "../components/Graph.astro";
+import { profile, interests, roles } from "../data/profile";
+import { disciplines, skills, skillByName, demo, rated } from "../data/skills";
+import { projects, graphURL, projectURL, base } from "../data/work";
+const shortcuts = [
+  ["briefcase", "Experience", "#resume"],
+  ["tools", "Projects", "#projects"],
+  ["diagram-3", "Skill graph", graphURL()],
+  ["heart", "Interests", "#interests"],
+];
+const facts = [
+  ["mortarboard-fill", "Georgia Tech"],
+  ["gear-fill", profile.degree.replace(" in ", " ")],
+  ["calendar-event-fill", "Class of " + profile.graduation.slice(-4)],
+];
+const top = [...skills].sort((a, b) => b.level - a.level).slice(0, 12);
+const topics = interests.map((t) => ({
+  ...t,
+  work: projects.filter((p) => p.interests.includes(t.id)),
+  jobs: roles.filter((r) => r.interests.includes(t.id)),
+}));
+function counts(p: number, r: number) {
+  return [
+    p && p + " project" + (p > 1 ? "s" : ""),
+    r && r + " role" + (r > 1 ? "s" : ""),
+  ]
+    .filter(Boolean)
+    .join(" · ");
+}
+---
+
+<Layout home>
+  <div class="container">
+    <section id="about">
+      <div class="intro">
+        <img
+          class="portrait"
+          src={base + profile.portrait}
+          alt={profile.name}
+          width="250"
+          height="250"
+        />
+        <div class="bio">
+          <h1>{profile.greeting}</h1>
+          {profile.intro.map((text) => (
+            <p>{text}</p>
+          ))}
+          <p class="invite">
+            Check out the cards below to learn more about me {" "}
+            <i class="bi bi-arrow-down"></i>
+          </p>
+        </div>
+        <div class="facts">
+          <div>
+            {facts.map(([icon, text]) => (
+              <span>
+                <i class={"bi bi-" + icon}></i>
+                {text}
+              </span>
+            ))}
+          </div>
+          <Social />
+        </div>
+      </div>
+      <nav class="shortcuts" aria-label="Explore">
+        {shortcuts.map(([icon, text, href]) => (
+          <a href={href} data-graph={text === "Skill graph" ? "" : undefined}>
+            <i class={"round bi bi-" + icon}></i>
+            {text}
+          </a>
+        ))}
+      </nav>
+      <div class="panels">
+        <div class="soft focus">
+          <div class="caption">What I do</div>
+          {profile.focus.map(([icon, name, text, id]) => (
+            <a href={"#interest=" + id}>
+              <i class={"round bi bi-" + icon}></i>
+              <div>
+                <h3>{name}</h3>
+                {text}
+              </div>
+            </a>
+          ))}
+        </div>
+        <a class="soft preview" href={graphURL()} data-graph>
+          <div class="caption">
+            Skill graph {demo && <small>Demo skills & ratings</small>}
+          </div>
+          <div class="mini-layout">
+            <Radial mini />
+            <div class="legend">
+              {disciplines.map((d) => (
+                <span>
+                  <i class="dot" style={{ background: d.color }}></i>
+                  {d.name}
+                  <b>{skills.filter((s) => s.discipline === d.name).length}</b>
+                </span>
+              ))}
+              <strong>
+                Explore the skill graph  <i class="bi bi-arrow-right"></i>
+              </strong>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+    <Resume />
+    <section id="skills">
+      <h2>Skills</h2>
+      <p class="subtitle">
+        A snapshot of the tools and techniques I use.
+        {demo && " This preview includes demo skills and ratings."}
+      </p>
+      <div class="panel snapshot">
+        <Stats />
+        <div>
+          <Breakdown />
+          <div>
+            <div class="caption">
+              {demo
+                ? "Strongest skills · demo"
+                : rated
+                  ? "Strongest skills"
+                  : "Mechanical design and fabrication"}
+            </div>
+            <Chips names={top.map((s) => s.name)} levels={rated} />
+          </div>
+        </div>
+        <a class="action" data-graph href={graphURL()}>
+          Explore the full skill graph <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+    </section>
+    <section id="projects">
+      <h2>Projects</h2>
+      <p class="subtitle">
+        From competition robots to class projects. Open one for the full story.
+      </p>
+      <div class="projects">
+        {projects.map((p) => (
+          <a class="project panel" href={projectURL(p.id)} data-project={p.id}>
+            <img
+              loading="lazy"
+              alt={p.media[0].caption}
+              src={base + p.media[0].file}
+              width="800"
+              height="500"
+            />
+            {p.featured && <b>Featured</b>}
+            <span class="media-count">
+              <i class="bi bi-images"></i> {p.media.length}
+            </span>
+            <div class="description">
+              <small>
+                {p.period ?? p.date.slice(0, 4)} · {p.context}
+              </small>
+              <h3>{p.title}</h3>
+              <p>{p.summary}</p>
+              <div>
+                {p.skills.slice(0, 4).map((s) => (
+                  <span>
+                    <i
+                      class="dot"
+                      style={{ background: skillByName.get(s)?.color }}
+                    ></i>
+                    {s}
+                  </span>
+                ))}
+                {p.skills.length > 4 && <strong>+{p.skills.length - 4}</strong>}
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+    <section id="interests">
+      <h2>Interests</h2>
+      <p class="subtitle">
+        Pick an interest to see the projects and work behind it.
+      </p>
+      <div class="topics">
+        {topics.map((t) => (
+          <a
+            href={"#interest=" + t.id}
+            aria-controls={"topic-" + t.id}
+            aria-expanded="false"
+          >
+            <i class={"round bi bi-" + t.icon}></i>
+            <span>
+              {t.name}
+              <small>{counts(t.work.length, t.jobs.length)}</small>
+            </span>
+          </a>
+        ))}
+      </div>
+      {topics.map((t) => (
+        <div id={"topic-" + t.id} class="topic" hidden>
+          <p>{t.description}</p>
+          <div>
+            {t.work.map((p) => (
+              <a href={projectURL(p.id)} data-project={p.id}>
+                <img src={base + p.media[0].file} alt="" loading="lazy" />
+                {p.title}
+              </a>
+            ))}
+          </div>
+          {t.jobs.map((r) => (
+            <a href={"#" + r.id}>{r.name} →</a>
+          ))}
+        </div>
+      ))}
+    </section>
+  </div>
+  <dialog id="drawer" aria-labelledby="drawer-title">
+    <div class="toolbar">
+      <h3 id="drawer-title"></h3>
+      <a class="permalink">
+        Open as a page  <i class="bi bi-box-arrow-up-right"></i>
+      </a>
+      <button class="close" aria-label="Close">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <Graph />
+      {projects.map((project) => (
+        <Project project={project} />
+      ))}
+    </div>
+  </dialog>
+</Layout>

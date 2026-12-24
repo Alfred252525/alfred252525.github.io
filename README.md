@@ -1,2 +1,31 @@
-# SteveZhong08.github.io
-A engineering portfolio website to show my creations, designs, and projects I've been working/worked on. 
+# Steve Zhong’s engineering portfolio
+
+Astro and TypeScript generate a static homepage, a skill explorer and an HTML page for each project. The site serves its own fonts, icons and illustrations.
+
+## Local preview
+
+Run these commands in PowerShell from the repository with Node.js and npm installed. Tested with Node 26.13.0.
+
+```powershell
+npm ci
+npm run dev -- --host 127.0.0.1
+```
+
+Open [the local site](http://127.0.0.1:4321/). Press Ctrl+C to stop. Development includes labeled sample skills and levels from `src/data/demo.ts`. To preview just the real records, set `$env:PUBLIC_DEMO = 'false'` before starting the server. Use `Remove-Item Env:PUBLIC_DEMO` to restore the default.
+
+## Edit content
+
+- Put a headshot in `public/images/` and set `portrait` in `src/data/profile.ts` to a path such as `images/steve.jpg`. That file also holds the intro, contact links, experience and interests.
+- Edit or duplicate a Markdown file in `src/projects/`. Keep each ID unique and stable. Use a quoted date for sorting, an optional display period, existing skill names and interest IDs. The first media entry is the cover. Use a landscape image with an 8∶5 crop and update its caption. Add more entries for a gallery. Set `draft: true` to omit a project. Everything in `public/` is copied to the build, so keep private files outside it.
+- Edit disciplines, branches and optional self-ratings in `src/data/skills.ts`. Omitted ratings appear as hollow nodes. Without ratings the Bars view counts linked projects and roles. The example ratings never ship.
+- Change colors and fonts in `src/styles/theme.css`. Graph category colors live in `src/data/skills.ts`.
+
+## Check and build
+
+```powershell
+npm run check
+npm run build
+npm run preview -- --host 127.0.0.1
+```
+
+The publication folder is `dist/`. The default base is `/` for SteveZhong08.github.io. To preview a subpath, set `$env:SITE_BASE = '/portfolio/'` before both build and preview. Run `Remove-Item Env:SITE_BASE` and rebuild to return to the root. Rebuild to refresh the timeline’s Today marker.

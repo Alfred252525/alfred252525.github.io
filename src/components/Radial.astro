@@ -1,0 +1,159 @@
+---
+import { skills, disciplines } from "../data/skills";
+const { mini = false } = Astro.props;
+const nodes: {
+  x: number;
+  y: number;
+  angle: number;
+  name: string;
+  kind: string;
+  color: string;
+  r: number;
+  level: number;
+  branch: string;
+  discipline: string;
+}[] = [];
+const edges: {
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+  color: string;
+}[] = [];
+function add(
+  parent: { x: number; y: number },
+  angle: number,
+  dist: number,
+  name: string,
+  kind: string,
+  discipline: string,
+  color: string,
+  branch: string,
+  level = 0,
+) {
+  const x = Math.cos(angle) * dist,
+    y = Math.sin(angle) * dist;
+  const r =
+    kind === "discipline"
+      ? mini
+        ? 18
+        : 10
+      : (mini ? 9 : 2.4) + level * (mini ? 0.6 : 0.76);
+  const node = {
+    x,
+    y,
+    angle: (angle * 180) / Math.PI,
+    name,
+    kind,
+    discipline,
+    color,
+    branch,
+    level,
+    r,
+  };
+  edges.push({ x1: parent.x, y1: parent.y, x2: x, y2: y, color });
+  nodes.push(node);
+  return node;
+}
+const total = skills.length + disciplines.length * 2;
+const angle = (n: number) => (n * 2 * Math.PI) / total - Math.PI / 2;
+let cursor = 1;
+for (const d of disciplines) {
+  const members = skills.filter((s) => s.discipline === d.name);
+  const root = add(
+    { x: 0, y: 0 },
+    angle(cursor + members.length / 2),
+    mini ? 92 : 78,
+    d.name,
+    "discipline",
+    d.name,
+    d.color,
+    "",
+  );
+  for (const branch of Object.keys(d.branches)) {
+    const group = members.filter((s) => s.branch === branch);
+    const parent = add(
+      root,
+      angle(cursor + group.length / 2),
+      mini ? 200 : 183,
+      branch,
+      "skill",
+      d.name,
+      d.color,
+      branch,
+      group[0].level,
+    );
+    for (const [i, s] of group.slice(1).entries()) {
+      const long = mini && (cursor + i) % 13 === 0;
+      add(
+        parent,
+        angle(cursor + i + 1),
+        long ? 390 : mini ? 302 : 292,
+        s.name,
+        "skill",
+        d.name,
+        d.color,
+        branch,
+        s.level,
+      );
+    }
+    cursor += group.length;
+  }
+  cursor += 2;
+}
+---
+
+<svg
+  class={mini ? "mini" : "radial"}
+  viewBox="-440 -440 880 880"
+  role={mini ? "img" : "group"}
+  aria-label="Radial skill graph"
+>
+  {edges.map((e) => (
+    <line
+      x1={e.x1}
+      y1={e.y1}
+      x2={e.x2}
+      y2={e.y2}
+      stroke={e.color}
+      stroke-width={mini ? 3 : 1}
+      opacity=".33"
+    />
+  ))}
+  <circle r={mini ? 12 : 8} fill="var(--navy)" />
+  {nodes.map((n) => {
+    const flip = n.angle > 90;
+    const inner = n.branch === n.name || n.kind === "discipline";
+    const left = inner !== flip;
+    return (
+      <g
+        transform={`translate(${n.x} ${n.y}) rotate(${n.angle + (flip ? 180 : 0)})`}
+        data-node={mini ? undefined : n.name}
+        data-kind={n.kind}
+        data-branch={n.branch}
+        data-group={n.discipline}
+        role={mini ? undefined : "button"}
+        tabindex={mini ? undefined : 0}
+        aria-label={mini ? undefined : n.name}
+      >
+        <circle
+          r={n.r}
+          fill={n.level || n.kind === "discipline" ? n.color : "white"}
+          stroke={n.kind === "discipline" ? "white" : n.color}
+          stroke-width={mini ? 4 : 1.6}
+        />
+        {!mini && (
+          <text
+            text-anchor={left ? "end" : "start"}
+            x={(left ? -1 : 1) * (n.r + 4)}
+            y="3"
+            font-size={n.kind === "discipline" ? 10 : 8.6}
+            fill="var(--navy)"
+          >
+            {n.name}
+          </text>
+        )}
+      </g>
+    );
+  })}
+</svg>

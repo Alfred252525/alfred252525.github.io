@@ -1,0 +1,38 @@
+import { skillByName } from "./skills";
+import { roles, interests } from "./profile";
+
+export type Project = {
+  id: string;
+  title: string;
+  date: string;
+  period?: string;
+  context: string;
+  summary: string;
+  featured?: boolean;
+  skills: string[];
+  interests: string[];
+  media: { file: string; caption: string }[];
+  draft?: boolean;
+};
+const entries = import.meta.glob<{
+  frontmatter: Project;
+  Content: import("astro").MarkdownInstance<Project>["Content"];
+}>("../projects/*.md", { eager: true });
+export const projects = Object.values(entries)
+  .filter(({ frontmatter }) => !frontmatter.draft)
+  .map(({ frontmatter, Content }) => ({ ...frontmatter, Content }))
+  .sort((a, b) => b.date.localeCompare(a.date));
+
+for (const item of [...projects, ...roles]) {
+  for (const name of item.skills)
+    if (!skillByName.has(name)) throw new Error("Unknown skill: " + name);
+  for (const id of item.interests)
+    if (!interests.some((i) => i.id === id))
+      throw new Error("Unknown interest: " + id);
+}
+export const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+export const projectURL = (id: string) => base + "projects/" + id + ".html";
+export const graphURL = (key = "", value = "") =>
+  base +
+  "skills.html" +
+  (key ? "?" + new URLSearchParams({ [key]: value }) : "");

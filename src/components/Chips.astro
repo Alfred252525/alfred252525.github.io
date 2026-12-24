@@ -1,0 +1,22 @@
+---
+import { skillByName } from "../data/skills";
+import { graphURL } from "../data/work";
+interface Props {
+  names: string[];
+  levels?: boolean;
+}
+const { names, levels = false } = Astro.props;
+---
+
+<div class="chips">
+  {names.map((name) => {
+    const skill = skillByName.get(name)!;
+    return (
+      <a data-graph href={graphURL("skill", name)}>
+        <i class="dot" style={{ background: skill.color }}></i>
+        {name}
+        {levels && !!skill.level && <small>{skill.level}</small>}
+      </a>
+    );
+  })}
+</div>

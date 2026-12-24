@@ -1,0 +1,303 @@
+import type { Skill } from "../data/skills";
+type Work = {
+  key: string;
+  id: string;
+  name: string;
+  href: string;
+  skills: string[];
+};
+
+function init(root: HTMLElement) {
+  const { skills, work }: { skills: Skill[]; work: Work[] } = JSON.parse(
+    root.dataset.records!,
+  );
+  const modal = root.closest("dialog");
+  const rated = skills.some((s) => s.level > 0);
+  const barValue = (s: Skill) =>
+    rated ? s.level : work.filter((w) => w.skills.includes(s.name)).length;
+  const maximum = rated ? 5 : Math.max(1, ...skills.map(barValue));
+  const standalone = modal?.querySelector<HTMLAnchorElement>(".permalink");
+  const svg = root.querySelector<SVGSVGElement>(".radial")!;
+  const nodes = Array.from(svg.querySelectorAll<SVGGElement>("g"));
+  const edges = svg.querySelectorAll("line");
+  const search = root.querySelector("input")!;
+  const selection = root.querySelector<HTMLElement>(".selection")!;
+  const overview = root.querySelector<HTMLElement>(".overview")!;
+  const clear = root.querySelector<HTMLButtonElement>(".clear")!;
+  const alt = root.querySelector<HTMLElement>(".alternates")!;
+  const buttons = root.querySelectorAll<HTMLButtonElement>("[data-filter]");
+  let state = new URLSearchParams();
+  let size = 880,
+    x = 0,
+    y = 0;
+  function viewport() {
+    svg.setAttribute(
+      "viewBox",
+      [x - size / 2, y - size / 2, size, size].join(" "),
+    );
+  }
+  function zoom(factor: number, dx = 0, dy = 0) {
+    const old = size;
+    size = factor ? Math.min(1320, Math.max(100, size / factor)) : 880;
+    x = factor ? x + dx * (old - size) : 0;
+    y = factor ? y + dy * (old - size) : 0;
+    viewport();
+  }
+  svg.addEventListener(
+    "wheel",
+    (e) => {
+      if (!e.ctrlKey && !e.shiftKey && !document.activeElement?.closest("svg"))
+        return;
+      e.preventDefault();
+      const rect = svg.getBoundingClientRect();
+      zoom(
+        e.deltaY < 0 ? 1.14 : 1 / 1.14,
+        (e.clientX - rect.left) / rect.width - 0.5,
+        (e.clientY - rect.top) / rect.height - 0.5,
+      );
+    },
+    { passive: false },
+  );
+  const pointers = new Map<number, { x: number; y: number }>();
+  let moved = false;
+  const distance = () => {
+    const [a, b] = Array.from(pointers.values());
+    return Math.hypot(a.x - b.x, a.y - b.y);
+  };
+  svg.onpointerdown = (e) => {
+    if (!pointers.size) moved = false;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  };
+  svg.onpointermove = (e) => {
+    const p = pointers.get(e.pointerId);
+    if (!p) return;
+    const dx = e.clientX - p.x,
+      dy = e.clientY - p.y;
+    if (!moved && Math.hypot(dx, dy) < 4) return;
+    moved = true;
+    svg.setPointerCapture(e.pointerId);
+    const old = pointers.size === 2 ? distance() : 0;
+    p.x = e.clientX;
+    p.y = e.clientY;
+    if (old) zoom(distance() / old);
+    else {
+      x -= (dx * size) / svg.clientWidth;
+      y -= (dy * size) / svg.clientWidth;
+      viewport();
+    }
+  };
+  window.addEventListener("pointerup", (e) => pointers.delete(e.pointerId));
+  svg.onpointercancel = (e) => pointers.delete(e.pointerId);
+  root
+    .querySelectorAll<HTMLButtonElement>("[data-zoom]")
+    .forEach((b) => (b.onclick = () => zoom(Number(b.dataset.zoom))));
+
+  function add<K extends keyof HTMLElementTagNameMap>(
+    parent: HTMLElement,
+    tag: K,
+    text: string,
+    cls = "",
+  ) {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    el.className = cls;
+    parent.append(el);
+    return el;
+  }
+  function choose(key: string, value: string) {
+    if (key !== "skill" && key !== "view") state.delete("skill");
+    if (state.get(key) === value || (key === "view" && value === "Graph"))
+      state.delete(key);
+    else state.set(key, value);
+    render();
+  }
+  function pickSkill(s: Skill, parent: HTMLElement, cls = "") {
+    const b = add(parent, "button", s.name, cls);
+    b.classList.toggle("selected", s.name === state.get("skill"));
+    b.onclick = () => choose("skill", s.name);
+    return b;
+  }
+  function related(w: Work) {
+    const link = add(selection, "a", w.name + " →");
+    link.href = w.href;
+    if (w.key === "project") link.dataset.project = w.id;
+  }
+  function render() {
+    const view = state.get("view") || "Graph";
+    const query = (state.get("q") || "").toLowerCase().trim();
+    const matches = work.filter((w) => w.name.toLowerCase().includes(query));
+    const selectedWork = work.filter((w) => state.get(w.key) === w.id);
+    const selected = skills.find((s) => s.name === state.get("skill"));
+    const filtered = skills.filter(
+      (s) =>
+        (!state.has("discipline") ||
+          s.discipline === state.get("discipline")) &&
+        (!state.has("level") ||
+          Math.floor(s.level) === Number(state.get("level"))) &&
+        selectedWork.every((w) => w.skills.includes(s.name)) &&
+        (!query ||
+          s.name.toLowerCase().includes(query) ||
+          matches.some((w) => w.skills.includes(s.name))),
+    );
+    const active = new Set(filtered.map((s) => s.name));
+    const groups = new Set(filtered.map((s) => s.discipline));
+    const branches = new Set(filtered.map((s) => s.branch));
+    const params = state.size ? "?" + state : "";
+    const dest = modal ? "#skill-graph" + params : location.pathname + params;
+    history.replaceState(history.state, "", dest);
+    if (standalone)
+      standalone.href =
+        root.querySelector<HTMLAnchorElement>(".breakdown a")!.pathname +
+        params;
+    buttons.forEach((b) => {
+      const key = b.dataset.filter!;
+      b.setAttribute(
+        "aria-pressed",
+        String((key === "view" ? view : state.get(key)) === b.value),
+      );
+    });
+    nodes.forEach((node, i) => {
+      const name = node.dataset.node!;
+      const on = active.has(name) || groups.has(name) || branches.has(name);
+      node.style.opacity = on ? "1" : ".17";
+      edges[i].style.opacity = on ? ".34" : ".065";
+      node.classList.toggle("selected", selected?.name === name);
+      node.setAttribute("tabindex", on ? "0" : "-1");
+    });
+    alt.hidden = view === "Graph";
+    svg.parentElement!.hidden = !alt.hidden;
+    alt.replaceChildren();
+    if (!alt.hidden) {
+      if (view === "Bars" && !rated)
+        add(alt, "p", "Number of projects and roles using each skill");
+      if (!filtered.length) add(alt, "p", "No skills match these filters.");
+      for (const group of groups) {
+        const list = filtered.filter((s) => s.discipline === group);
+        add(alt, "h3", group).style.color = list[0].color;
+        if (view === "Bars") {
+          for (const s of list.sort((a, b) => barValue(b) - barValue(a))) {
+            const row = pickSkill(s, alt, "bar");
+            const bar = add(row, "i", "");
+            const value = barValue(s);
+            bar.style.width =
+              value || !rated ? (value / maximum) * 100 + "%" : "100%";
+            if (value || !rated) bar.style.background = s.color;
+            else bar.style.border = "1px dashed " + s.color;
+            add(row, "small", value || !rated ? String(value) : "N/A");
+          }
+        } else {
+          for (const branch of new Set(list.map((s) => s.branch))) {
+            if (!active.has(branch)) add(alt, "strong", branch);
+            for (const s of list.filter((s) => s.branch === branch))
+              pickSkill(s, alt, s.branch === s.name ? "" : "leaf");
+          }
+        }
+      }
+    }
+    const hasFilters = Array.from(state.keys()).some((k) => k !== "view");
+    overview.hidden = hasFilters;
+    clear.hidden = !hasFilters;
+    selection.replaceChildren();
+    if (!hasFilters) return;
+    if (selected) {
+      add(
+        selection,
+        "span",
+        selected.discipline + " · " + selected.branch,
+        "label",
+      );
+      add(selection, "h3", selected.name);
+      add(
+        selection,
+        "p",
+        selected.level
+          ? (import.meta.env.DEV && import.meta.env.PUBLIC_DEMO !== "false"
+              ? "Demo level "
+              : "Level ") +
+              selected.level +
+              " / 5"
+          : "Unrated",
+      );
+      work.filter((w) => w.skills.includes(selected.name)).forEach(related);
+      const children = skills.filter(
+        (s) => s.branch === selected.name && s.name !== selected.name,
+      );
+      children.forEach((s) => pickSkill(s, selection));
+    } else {
+      add(
+        selection,
+        "span",
+        selectedWork.length ? "Related work" : "Selection",
+        "label",
+      );
+      add(
+        selection,
+        "h3",
+        state.get("discipline") || selectedWork[0]?.name || "Matching skills",
+      );
+      selectedWork.forEach(related);
+      if (query)
+        matches.filter((w) => !selectedWork.includes(w)).forEach(related);
+      add(
+        selection,
+        "p",
+        filtered.length
+          ? filtered.length + " of " + skills.length + " skills"
+          : "No matching skills. Try clearing a filter.",
+      );
+      filtered.forEach((s) => pickSkill(s, selection));
+    }
+  }
+  buttons.forEach(
+    (b) => (b.onclick = () => choose(b.dataset.filter!, b.value)),
+  );
+  root.querySelectorAll<HTMLAnchorElement>(".breakdown a").forEach(
+    (link) =>
+      (link.onclick = (e) => {
+        e.preventDefault();
+        choose(
+          "discipline",
+          new URL(link.href).searchParams.get("discipline")!,
+        );
+      }),
+  );
+  nodes.forEach((node) => {
+    const pick = () => {
+      choose(node.dataset.kind!, node.dataset.node!);
+      if (innerWidth < 992) selection.scrollIntoView({ block: "nearest" });
+    };
+    node.onclick = () => {
+      if (!moved) pick();
+    };
+    node.onkeydown = (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        pick();
+      }
+    };
+  });
+  search.oninput = () => {
+    state.delete("skill");
+    if (search.value) state.set("q", search.value);
+    else state.delete("q");
+    render();
+  };
+  clear.onclick = () => {
+    const view = state.get("view");
+    state = new URLSearchParams();
+    if (view) state.set("view", view);
+    search.value = "";
+    render();
+  };
+  function open() {
+    state = new URLSearchParams(
+      modal ? location.hash.split("?")[1] : location.search,
+    );
+    search.value = state.get("q") || "";
+    zoom(0);
+    render();
+  }
+  if (modal) document.addEventListener("graph-open", open);
+  else open();
+}
+document.querySelectorAll<HTMLElement>(".explorer").forEach(init);

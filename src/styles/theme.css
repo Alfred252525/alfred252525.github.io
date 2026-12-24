@@ -1,0 +1,17 @@
+:root {
+  --paper: #fff;
+  --navy: #13447f;
+  --body: #314862;
+  --accent: #065cc2;
+  --muted: color-mix(in srgb, var(--body) 72%, white);
+  --line: color-mix(in srgb, var(--body) 14%, white);
+  --border: color-mix(in srgb, var(--accent) 19%, white);
+  --soft: color-mix(in srgb, var(--accent) 5%, white);
+  --tint: color-mix(in srgb, var(--accent) 10%, white);
+  --active: color-mix(in srgb, var(--accent) 12%, white);
+  --title: "Quicksand Variable", sans-serif;
+  --copy: "Roboto Variable", sans-serif;
+  --nav: "Open Sans Variable", sans-serif;
+  --shadow: 0 4px 28px rgb(49 72 98 / 8%);
+  --offset: 64px;
+}

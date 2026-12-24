@@ -1,0 +1,88 @@
+---
+import "@fontsource-variable/roboto/index.css";
+import "@fontsource-variable/quicksand/index.css";
+import "@fontsource-variable/open-sans/index.css";
+import "bootstrap-icons/font/bootstrap-icons.min.css";
+import "../styles/theme.css";
+import "../styles/main.css";
+import "../styles/mobile.css";
+import { profile } from "../data/profile";
+import { base, graphURL } from "../data/work";
+import Social from "./Social.astro";
+const { title = "", home = false } = Astro.props;
+const links = [
+  "About",
+  "Resume",
+  "Skills",
+  "Skill Graph",
+  "Projects",
+  "Interests",
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={profile.intro[0]} />
+    <title>{title ? title+' | ' : ''}{profile.name}</title>
+    <link rel="icon" href={base + "images/favicon.svg"} />
+  </head>
+  <body data-home={home}>
+    <button
+      type="button"
+      class="menu"
+      aria-label="Open navigation"
+      aria-controls="header"
+      aria-expanded="false"
+    >
+      <i class="bi bi-list"></i>
+    </button>
+    <header id="header">
+      <a class="brand" href={base + "#about"}>
+        <img src={base + profile.portrait} alt="" />
+        {profile.name}
+      </a>
+      <Social />
+      <nav aria-label="Main navigation">
+        {links.map((label) => (
+          <a
+            data-graph={label === "Skill Graph" && home ? "" : undefined}
+            class:list={{
+              active:
+                title === label ||
+                (title && title !== "Skill Graph" && label === "Projects"),
+            }}
+            href={
+              label === "Skill Graph"
+                ? graphURL()
+                : base + "#" + label.toLowerCase()
+            }
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      Thanks for stopping by 💌
+      <Social />
+    </footer>
+    <a href="#top" class="back-top" aria-label="Back to top" hidden>
+      <i class="bi bi-arrow-up-short"></i>
+    </a>
+    <dialog class="lightbox" aria-label="Full-size image">
+      <button class="close" aria-label="Close image">
+        <i class="bi bi-x-lg"></i>
+      </button>
+      <img alt="" />
+    </dialog>
+    <script>
+      import "../scripts/site";
+    </script>
+  </body>
+</html>

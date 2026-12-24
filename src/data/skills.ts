@@ -1,0 +1,77 @@
+import { examples, exampleLevels } from "./demo";
+
+const groups: Record<string, Record<string, string[]>> = {
+  Mechanical: {
+    CAD: [
+      "SOLIDWORKS",
+      "Onshape",
+      "Assembly modeling",
+      "Parametric modeling",
+      "Engineering drawings",
+      "GD&T",
+      "Fits and tolerances",
+    ],
+    Fabrication: [
+      "FDM printing",
+      "Slicer setup",
+      "Waterjet cutting",
+      "Laser cutting",
+      "Calipers",
+      "Prototyping",
+    ],
+    Mechanisms: [
+      "Statics",
+      "Moment calculations",
+      "Material selection",
+      "Propulsion",
+    ],
+  },
+  Electrical: { "Circuit wiring": ["Arduino", "ESP32"] },
+  Software: {
+    Programming: ["Python", "MATLAB", "Debugging", "PyMOL", "Excel"],
+    "Machine learning": [
+      "Classification",
+      "Model evaluation",
+      "Feature selection",
+    ],
+  },
+  Systems: {
+    Testing: ["Design comparison", "Performance testing"],
+    CFD: ["STAR-CCM+", "Meshing"],
+  },
+  Other: {
+    "Data analysis": ["Statistics", "Visualization"],
+    Communication: [
+      "Mentoring",
+      "Teaching",
+      "Problem solving",
+      "Technical writing",
+    ],
+  },
+};
+
+const colors = ["#c95418", "#b38b00", "#1c70ba", "#7b49b9", "#288c5a"];
+// Optional self-ratings from 1 to 5. Omit a skill to leave it unrated.
+const ratings: Record<string, number> = {};
+export const demo =
+  import.meta.env.DEV && import.meta.env.PUBLIC_DEMO !== "false";
+export const disciplines = Object.keys(groups).map((name, i) => ({
+  name,
+  color: colors[i],
+  branches: { ...groups[name], ...(demo ? examples[name] : {}) },
+}));
+export const skills = disciplines
+  .flatMap(({ name: discipline, color, branches }) =>
+    Object.entries(branches).flatMap(([branch, leaves]) =>
+      [branch, ...leaves].map((name) => ({ name, discipline, color, branch })),
+    ),
+  )
+  .map((skill, i) => ({
+    ...skill,
+    level: demo
+      ? exampleLevels[i % exampleLevels.length]
+      : (ratings[skill.name] ?? 0),
+  }));
+export const rated = skills.some((skill) => skill.level > 0);
+export type Skill = (typeof skills)[number];
+export const skillByName = new Map(skills.map((s) => [s.name, s]));

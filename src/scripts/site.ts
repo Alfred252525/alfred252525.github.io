@@ -1,0 +1,206 @@
+const header = document.querySelector("header")!;
+const menu = document.querySelector<HTMLButtonElement>(".menu")!;
+const back = document.querySelector<HTMLAnchorElement>(".back-top")!;
+const drawer = document.querySelector<HTMLDialogElement>("#drawer");
+const lightbox = document.querySelector<HTMLDialogElement>(".lightbox")!;
+const sections = Array.from(document.querySelectorAll("section"));
+const home = !!drawer;
+function toggleMenu(open: boolean) {
+  document.body.classList.toggle("menu-open", open);
+  menu.setAttribute("aria-expanded", String(open));
+  menu.setAttribute(
+    "aria-label",
+    open ? "Close navigation" : "Open navigation",
+  );
+  menu.firstElementChild!.className = open ? "bi bi-x" : "bi bi-list";
+  document.querySelector("main")!.inert = open;
+}
+menu.onclick = () => toggleMenu(!document.body.classList.contains("menu-open"));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && document.body.classList.contains("menu-open")) {
+    toggleMenu(false);
+    menu.focus();
+  }
+});
+window
+  .matchMedia("(min-width:1200px)")
+  .addEventListener("change", () => toggleMenu(false));
+
+function updateNav() {
+  back.hidden = scrollY < 250;
+  if (!home) return;
+  const bottom = scrollY + innerHeight >= document.body.scrollHeight - 3;
+  const id = bottom
+    ? "interests"
+    : sections.filter((s) => s.getBoundingClientRect().top <= 145).at(-1)?.id;
+  header
+    .querySelectorAll("nav a")
+    .forEach((a) =>
+      a.classList.toggle("active", (a as HTMLAnchorElement).hash === "#" + id),
+    );
+}
+addEventListener("scroll", updateNav, { passive: true });
+updateNav();
+
+function showTopic(hash: string, scroll: boolean) {
+  const id = hash.startsWith("#interest=") ? hash.slice(10) : "";
+  const selected = id && document.getElementById("topic-" + id);
+  document
+    .querySelectorAll<HTMLElement>(".topic")
+    .forEach((t) => (t.hidden = t !== selected));
+  document
+    .querySelectorAll(".topics a")
+    .forEach((a) =>
+      a.setAttribute(
+        "aria-expanded",
+        String(!!selected && a.getAttribute("aria-controls") === selected.id),
+      ),
+    );
+  if (scroll && selected)
+    document.getElementById("interests")!.scrollIntoView();
+}
+
+const body = drawer?.querySelector<HTMLElement>(".drawer-body");
+const positions = new Map<
+  number,
+  { scroll: number; focus: HTMLElement | null }
+>();
+function remember() {
+  const depth = history.state?.depth || 0;
+  positions.set(depth, {
+    scroll: drawer?.open ? body!.scrollTop : scrollY,
+    focus: document.activeElement as HTMLElement,
+  });
+}
+function render(restore = false) {
+  if (!drawer || !body) return;
+  const hash = location.hash;
+  const graph = hash.startsWith("#skill-graph");
+  const project = Array.from(body.querySelectorAll<HTMLElement>(".story")).find(
+    (p) => hash === "#project=" + p.dataset.id,
+  );
+  const depth = history.state?.depth || 0;
+  const previous = restore && drawer.open ? positions.get(depth) : null;
+  if (graph || project) {
+    body
+      .querySelectorAll<HTMLElement>(".story")
+      .forEach((p) => (p.hidden = p !== project));
+    body.querySelector<HTMLElement>(".explorer")!.hidden = !graph;
+    drawer.querySelector("#drawer-title")!.textContent =
+      project?.querySelector("h1")?.textContent || "Skill Graph";
+    const permanent = drawer.querySelector<HTMLAnchorElement>(".permalink")!;
+    if (project)
+      permanent.href = document.querySelector<HTMLAnchorElement>(
+        '.project[data-project="' + project.dataset.id + '"]',
+      )!.href;
+    if (!drawer.open) drawer.showModal();
+    if (graph) document.dispatchEvent(new Event("graph-open"));
+    body.scrollTop = previous?.scroll || 0;
+    (
+      previous?.focus || drawer.querySelector<HTMLButtonElement>(".close")!
+    ).focus({ preventScroll: true });
+    return;
+  }
+  if (drawer.open) drawer.close();
+  showTopic(hash, !previous);
+  if (previous) {
+    scrollTo({ top: previous.scroll, behavior: "instant" });
+    previous.focus?.focus({ preventScroll: true });
+  }
+}
+function openHash(hash: string) {
+  remember();
+  const depth = (history.state?.depth || 0) + 1;
+  positions.delete(depth);
+  history.pushState({ depth }, "", hash);
+  render();
+}
+function closeDrawer() {
+  if (history.state?.depth) history.back();
+  else {
+    history.replaceState(
+      {},
+      "",
+      location.hash.startsWith("#project=") ? "#projects" : "#skills",
+    );
+    render();
+    document.querySelector(location.hash)?.scrollIntoView();
+  }
+}
+if (drawer) {
+  drawer.querySelector<HTMLButtonElement>(".close")!.onclick = closeDrawer;
+  drawer.oncancel = (e) => {
+    e.preventDefault();
+    closeDrawer();
+  };
+  drawer.onclick = (e) => {
+    if (e.target === drawer) closeDrawer();
+  };
+  window.addEventListener("popstate", () => render(true));
+  document.addEventListener("DOMContentLoaded", () => render());
+}
+lightbox.onclick = () => lightbox.close();
+document.addEventListener("click", (event) => {
+  const target = event.target as Element;
+  if (
+    document.body.classList.contains("menu-open") &&
+    !menu.contains(target) &&
+    (!header.contains(target) || target.closest("a"))
+  )
+    toggleMenu(false);
+  const step = target.closest<HTMLButtonElement>("[data-step]");
+  if (step) {
+    const gallery = step.closest(".gallery")!;
+    const figures = Array.from(gallery.querySelectorAll("figure"));
+    const next =
+      (figures.findIndex((f) => !f.hidden) +
+        Number(step.dataset.step) +
+        figures.length) %
+      figures.length;
+    figures.forEach((f, i) => (f.hidden = i !== next));
+    gallery.querySelector("span")!.textContent =
+      next + 1 + " / " + figures.length;
+  }
+  const image = target.closest(".enlarge")?.querySelector("img");
+  if (image) {
+    const full = lightbox.querySelector("img")!;
+    full.src = image.src;
+    full.alt = image.alt;
+    lightbox.showModal();
+  }
+  const link = target.closest("a");
+  if (
+    !home ||
+    !link ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.metaKey ||
+    event.altKey ||
+    event.defaultPrevented
+  )
+    return;
+  if (link.hasAttribute("data-graph")) {
+    event.preventDefault();
+    openHash("#skill-graph" + link.search);
+  } else if (link.dataset.project) {
+    event.preventDefault();
+    openHash("#project=" + link.dataset.project);
+  } else if (link.hash.startsWith("#interest=")) {
+    event.preventDefault();
+    history.pushState(
+      {},
+      "",
+      location.hash === link.hash ? "#interests" : link.hash,
+    );
+    render();
+  } else if (link.hash && document.getElementById(link.hash.slice(1))) {
+    if (drawer?.open) drawer.close();
+    if (link.closest(".time-row,.topic,.explorer")) {
+      const details = document
+        .getElementById(link.hash.slice(1))
+        ?.querySelector("details");
+      if (details) details.open = true;
+    }
+  }
+});
+export {};

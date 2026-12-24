@@ -1,0 +1,14 @@
+---
+import { disciplines, skills } from "../data/skills";
+import { roles } from "../data/profile";
+import { projects } from "../data/work";
+---
+
+<div class="stats">
+  {Object.entries({ skills, disciplines, roles, projects }).map(([k, v]) => (
+    <span>
+      <strong>{v.length}</strong>
+      {k}
+    </span>
+  ))}
+</div>

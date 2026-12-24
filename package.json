@@ -1,0 +1,25 @@
+{
+  "name": "steve-zhong-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "check": "astro check",
+    "preview": "astro preview",
+    "format": "prettier --plugin prettier-plugin-astro --write src astro.config.mjs"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@fontsource-variable/open-sans": "^5.3.1",
+    "@fontsource-variable/quicksand": "^5.3.1",
+    "@fontsource-variable/roboto": "^5.3.1",
+    "astro": "^7.5.3",
+    "bootstrap-icons": "^1.13.2",
+    "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2"
+  }
+}

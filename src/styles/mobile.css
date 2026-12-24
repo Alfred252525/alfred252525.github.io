@@ -1,0 +1,350 @@
+@media (min-width: 1400px) {
+  .container {
+    max-width: 1320px;
+  }
+  .shortcuts a {
+    width: 248px;
+  }
+}
+@media (max-width: 1199px) {
+  :root {
+    --offset: 0px;
+  }
+  .container {
+    max-width: 960px;
+  }
+  header {
+    display: none;
+    position: fixed;
+    height: 100dvh;
+    right: 0;
+    top: 0;
+    width: min(300px, 80vw);
+    background: var(--navy);
+    padding: 16px 24px;
+    overflow: auto;
+    border: 0;
+  }
+  .menu-open header,
+  .brand img {
+    display: block;
+  }
+  .menu {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    right: 14px;
+    top: 14px;
+    width: 44px;
+    height: 44px;
+    z-index: 6;
+    font-size: 30px;
+    color: var(--body);
+    background: #ffffffed;
+    border-radius: 50%;
+  }
+  .menu-open .menu {
+    right: min(300px, 80vw);
+    margin-right: 6px;
+  }
+  .brand {
+    font-size: 24px;
+    color: white;
+    text-align: center;
+    display: block;
+  }
+  .brand img {
+    width: 160px;
+    height: 184px;
+    margin: 0 auto 24px;
+    border: 8px solid #ffffff30;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  header .social {
+    display: flex;
+    justify-content: center;
+    margin: 24px 0 20px;
+  }
+  header .social a {
+    color: white;
+    background: #ffffff20;
+    border: 0;
+    width: 40px;
+    height: 40px;
+  }
+  header nav {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+  }
+  header nav a {
+    font-size: 17px;
+    color: #ffffffba;
+    padding: 10px 24px;
+  }
+  header nav a.active,
+  header nav a:hover {
+    background: none;
+    color: white;
+  }
+  .intro {
+    grid-template-columns: 200px 1fr 210px;
+    gap: 24px;
+  }
+  .facts {
+    padding-left: 12px;
+  }
+  .facts span {
+    font-size: 12px;
+  }
+  .mini-layout {
+    grid-template-columns: 190px 1fr;
+  }
+  .projects,
+  .topics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 991px) {
+  .container {
+    max-width: 720px;
+  }
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+  .portrait {
+    width: 180px;
+  }
+  .facts {
+    order: 1;
+    border: 0;
+    padding: 0;
+  }
+  .facts > div {
+    justify-content: center;
+  }
+  .facts span {
+    font-size: 13px;
+  }
+  .bio {
+    order: 2;
+  }
+  h1 {
+    font-size: 32px;
+  }
+  .bio p:last-child {
+    margin: 0;
+  }
+  .panels,
+  .snapshot > div:nth-child(2) {
+    grid-template-columns: 1fr;
+  }
+  .mini-layout {
+    grid-template-columns: 220px 1fr;
+  }
+  .projects,
+  .topics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .timeline {
+    --left: 210px;
+  }
+  .snapshot {
+    margin: 32px auto;
+  }
+}
+@media (max-width: 767px) {
+  .container {
+    max-width: 540px;
+  }
+  .shortcuts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .shortcuts a,
+  .topics a {
+    width: 100%;
+    gap: 8px;
+    font-size: 14px;
+    padding: 11px 9px;
+  }
+  .topics .round {
+    width: 34px;
+    height: 34px;
+    font-size: 17px;
+  }
+  .panels {
+    gap: 16px;
+  }
+  .soft,
+  .snapshot,
+  .education,
+  .role,
+  .topic {
+    padding: 18px;
+  }
+  .mini-layout {
+    grid-template-columns: 42% 1fr;
+    gap: 12px;
+  }
+  .legend {
+    font-size: 13px;
+  }
+  .legend span {
+    margin-bottom: 4px;
+  }
+  .heading {
+    font-size: 23px;
+  }
+  section > h2 {
+    font-size: 30px;
+  }
+  section > h2:after {
+    width: 78px;
+  }
+  .subtitle {
+    font-size: 17px;
+    margin: 4px 0 28px;
+  }
+  .timeline {
+    --left: 43%;
+    padding: 32px 13px 12px;
+  }
+  .timeline .logo,
+  .axis b {
+    display: none;
+  }
+  .time-row .identity {
+    font-size: 12px;
+    padding-right: 6px;
+  }
+  .time-row small,
+  .axis,
+  .period.school {
+    font-size: 10px;
+  }
+  .axis strong {
+    right: -6px;
+  }
+  .role .identity {
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 14px;
+  }
+  .role .identity h3 {
+    font-size: 17px;
+  }
+  .role .identity > div {
+    flex: 1;
+    min-width: 70%;
+  }
+  .role .logo {
+    width: 42px;
+    height: 42px;
+  }
+  .role .badge {
+    margin: 0 auto 0 0;
+    font-size: 12px;
+  }
+  .role summary {
+    position: static;
+    width: max-content;
+    margin-top: 10px;
+  }
+  .role p {
+    font-size: 15px;
+  }
+  .stats {
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .stats strong {
+    font-size: 24px;
+  }
+  .breakdown a {
+    grid-template-columns: 99px 1fr 22px;
+    font-size: 13px;
+  }
+  dialog {
+    width: calc(100% - 16px);
+    height: calc(100% - 20px);
+  }
+  .toolbar {
+    padding: 8px 10px 8px 14px;
+    gap: 10px;
+  }
+  .toolbar h3 {
+    font-size: 16px;
+  }
+  .permalink {
+    font-size: 12px;
+  }
+  .story {
+    padding: 20px 16px 40px;
+  }
+  .story h1 {
+    font-size: 28px;
+  }
+  .story p {
+    font-size: 16px;
+  }
+}
+@media (max-width: 575px) {
+  .projects {
+    grid-template-columns: 1fr;
+  }
+  .facts > div:first-child {
+    max-width: 316px;
+    margin: auto;
+  }
+  .facts span:nth-child(2) {
+    order: -1;
+  }
+  .topic div a {
+    width: calc(50% - 6px);
+    margin: 0;
+  }
+  .topics {
+    gap: 10px;
+  }
+  .topics small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 365px) {
+  .shortcuts a {
+    font-size: 13px;
+    padding: 9px 6px;
+  }
+  .shortcuts .round {
+    width: 30px;
+    height: 30px;
+  }
+  .topics {
+    grid-template-columns: 1fr;
+  }
+  .mini-layout {
+    grid-template-columns: 1fr;
+  }
+  .mini {
+    max-width: 180px;
+    margin: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

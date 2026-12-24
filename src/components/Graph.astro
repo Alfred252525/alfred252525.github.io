@@ -1,0 +1,141 @@
+---
+import { roles } from "../data/profile";
+import { disciplines, skills, demo, rated } from "../data/skills";
+import { projects, projectURL, base } from "../data/work";
+import Radial from "./Radial.astro";
+import Stats from "./Stats.astro";
+import Breakdown from "./Breakdown.astro";
+import "../styles/graph.css";
+const work = [
+  ...projects.map((p) => ({
+    key: "project",
+    id: p.id,
+    name: p.title,
+    skills: p.skills,
+    href: projectURL(p.id),
+  })),
+  ...roles.map((r) => ({
+    key: "role",
+    id: r.id,
+    name: r.name,
+    skills: r.skills,
+    href: base + "#" + r.id,
+  })),
+];
+const meanings = [
+  ["Aware", "I know what it’s used for."],
+  ["Beginner", "I can use it with guidance."],
+  ["Proficient", "I can work independently."],
+  ["Advanced", "I’ve used it across projects and can teach it."],
+  ["Expert", "Others come to me for help."],
+];
+---
+
+<div class="explorer" data-records={JSON.stringify({ skills, work })}>
+  <div class="graph-intro">
+    <p>
+      Explore the connections between my skills, projects and experience.{" "}
+      {demo
+        ? "Larger dots indicate higher levels. Hollow dots are unrated. Extra skills and ratings are demo data."
+        : "Select a project to see its skills. Hollow dots represent unrated skills."}
+    </p>
+    <Stats />
+  </div>
+  <div class="filters">
+    <span>View</span>
+    {["Graph", "Skill tree", "Bars"].map((v, i) => (
+      <button data-filter="view" value={v}>
+        <i
+          class={
+            "bi bi-" + ["bullseye", "plus-square-dotted", "bar-chart-steps"][i]
+          }
+        ></i>{" "}
+        {v}
+      </button>
+    ))}
+    <input
+      type="search"
+      aria-label="Search skills or projects"
+      placeholder="Search skills or projects…"
+    />
+  </div>
+  <div class="filters">
+    <span>Discipline</span>
+    {disciplines.map((d) => (
+      <button data-filter="discipline" value={d.name}>
+        <i class="dot" style={{ background: d.color }}></i>
+        {d.name}
+      </button>
+    ))}
+  </div>
+  {["project", "role"].map((key, i) => (
+    <div class="filters">
+      <span>{i ? "Experience" : "Projects"}</span>
+      {work
+        .filter((w) => w.key === key)
+        .map((w) => (
+          <button data-filter={key} value={w.id}>
+            {w.name}
+          </button>
+        ))}
+    </div>
+  ))}
+  {rated && (
+    <div class="filters">
+      <span>Level</span>
+      {[1, 2, 3, 4, 5, 0].map((n) => (
+        <button data-filter="level" value={String(n)}>
+          {n ? "Lv " + n : "Unrated"}
+        </button>
+      ))}
+    </div>
+  )}
+  <details class="guide" open={rated}>
+    <summary>What the levels mean · half steps sit between two levels</summary>
+    <div>
+      {meanings.map(([name, desc], i) => (
+        <div>
+          <b>
+            Lv {i + 1} · {name}
+          </b>
+          {desc}
+        </div>
+      ))}
+    </div>
+  </details>
+  <div class="canvas-layout">
+    <div class="diagram">
+      <div class="radial-box">
+        <Radial />
+        <div class="zoom">
+          <button data-zoom="1.3" aria-label="Zoom in">
+            +
+          </button>
+          <button data-zoom=".77" aria-label="Zoom out">
+            −
+          </button>
+          <button data-zoom="0">Reset</button>
+        </div>
+      </div>
+      <div class="alternates" hidden></div>
+    </div>
+    <aside>
+      <button class="clear" hidden>
+        Clear filters
+      </button>
+      <div class="selection" aria-live="polite"></div>
+      <div class="overview">
+        <span>Overview</span>
+        <h3>Select a skill or project</h3>
+        <p>
+          Choose a skill to see where I used it, or a project to highlight its
+          skills.
+        </p>
+        <Breakdown />
+      </div>
+    </aside>
+  </div>
+</div>
+<script>
+  import "../scripts/graph";
+</script>

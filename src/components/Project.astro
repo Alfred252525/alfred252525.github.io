@@ -1,0 +1,82 @@
+---
+import { projects, base, projectURL, graphURL } from "../data/work";
+import { interests } from "../data/profile";
+import Chips from "./Chips.astro";
+interface Props {
+  project: (typeof projects)[number];
+  standalone?: boolean;
+}
+const { project: p, standalone } = Astro.props;
+const { Content } = p;
+const i = projects.indexOf(p);
+---
+
+<article class="story" data-id={p.id}>
+  {standalone && (
+    <a class="all" href={base + "#projects"}>
+      ←  All projects
+    </a>
+  )}
+  <div class="caption">
+    Project · {p.context} · {p.period ?? p.date.slice(0, 4)}
+  </div>
+  <h1>{p.title}</h1>
+  <p>{p.summary}</p>
+  <a class="action outline" href={graphURL("project", p.id)} data-graph>
+    <i class="bi bi-diagram-3"></i> Its skills in the skill graph
+  </a>
+  <div class="caption">Interests</div>
+  <div class="chips">
+    {interests
+      .filter((t) => p.interests.includes(t.id))
+      .map((t) => (
+        <a href={base + "#interest=" + t.id}>
+          <i class={"bi bi-" + t.icon}></i>
+          {t.name}
+        </a>
+      ))}
+  </div>
+  <div class="caption">Skills used</div>
+  <Chips names={p.skills} />
+  <div class="gallery">
+    {p.media.map((m, index) => (
+      <figure hidden={index !== 0}>
+        <button aria-label="View full size" class="enlarge">
+          <img
+            loading="lazy"
+            width="800"
+            height="500"
+            src={base + m.file}
+            alt={m.caption}
+          />
+        </button>
+        <figcaption>{m.caption}</figcaption>
+      </figure>
+    ))}
+    {p.media.length > 1 && (
+      <div class="gallery-controls">
+        <button aria-label="Previous image" data-step="-1">
+          ←
+        </button>
+        <span aria-live="polite">1 / {p.media.length}</span>
+        <button aria-label="Next image" data-step="1">
+          →
+        </button>
+      </div>
+    )}
+  </div>
+  <Content />
+  <div class="adjacent">
+    {[projects[i - 1], projects[i + 1]].map((item, index) =>
+      item ? (
+        <a href={projectURL(item.id)} data-project={item.id}>
+          {index === 0 ? "← " : ""}
+          {item.title}
+          {index === 1 ? " →" : ""}
+        </a>
+      ) : (
+        <span />
+      ),
+    )}
+  </div>
+</article>
