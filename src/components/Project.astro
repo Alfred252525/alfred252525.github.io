@@ -1,6 +1,6 @@
 ---
-import { projects, base, projectURL, graphURL } from "../data/work";
-import { interests } from "../data/profile";
+import { projects, base, projectURL, graphURL, roleURL } from "../data/work";
+import { interests, roles } from "../data/profile";
 import Chips from "./Chips.astro";
 interface Props {
   project: (typeof projects)[number];
@@ -9,6 +9,7 @@ interface Props {
 const { project: p, standalone } = Astro.props;
 const { Content } = p;
 const i = projects.indexOf(p);
+const linked = roles.filter((role) => p.roles?.includes(role.id));
 ---
 
 <article class="story" data-id={p.id}>
@@ -22,6 +23,16 @@ const i = projects.indexOf(p);
   </div>
   <h1>{p.title}</h1>
   <p>{p.summary}</p>
+  {linked.map((role) => (
+    <a
+      class="action outline role-link"
+      href={roleURL(role.id)}
+      data-role={role.id}
+    >
+      <i class="bi bi-briefcase"></i>
+      {role.name}
+    </a>
+  ))}
   <a class="action outline" href={graphURL("project", p.id)} data-graph>
     <i class="bi bi-diagram-3"></i> Its skills in the skill graph
   </a>

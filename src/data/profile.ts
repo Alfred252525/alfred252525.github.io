@@ -12,7 +12,7 @@ export const profile = {
   school: "Georgia Institute of Technology",
   degree: "B.S. in Mechanical Engineering",
   start: "2026-08",
-  graduation: "May 2029",
+  graduation: "2029-05",
   focus: [
     ["tools", "Mechanical Design", "Mechanisms, CAD and fabrication", "design"],
     [
@@ -173,8 +173,8 @@ export const roles = [
     name: "Carter Lab",
     title: "Research Intern",
     location: "UNC Chapel Hill · Chapel Hill, NC",
-    start: "2024",
-    end: "2026",
+    start: "2024-12-20",
+    end: "2026-01-15",
     icon: "diagram-3",
     summary:
       "I used Python and PyMOL to study patterns in biological sequences and structures.",

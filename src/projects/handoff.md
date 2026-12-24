@@ -1,5 +1,6 @@
 ---
 id: handoff
+roles: [frc]
 title: Polycord Handoff
 date: "2026"
 period: "2024–26"

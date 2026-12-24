@@ -89,11 +89,11 @@
     color: white;
   }
   .intro {
-    grid-template-columns: 200px 1fr 210px;
+    grid-template-columns: 200px 198px minmax(0, 1fr);
     gap: 24px;
   }
-  .facts {
-    padding-left: 12px;
+  .bio {
+    padding-right: 16px;
   }
   .facts span {
     font-size: 12px;
@@ -121,8 +121,6 @@
   }
   .facts {
     order: 1;
-    border: 0;
-    padding: 0;
   }
   .facts > div {
     justify-content: center;
@@ -132,12 +130,20 @@
   }
   .bio {
     order: 2;
+    padding: 0;
   }
   h1 {
     font-size: 32px;
   }
-  .bio p:last-child {
-    margin: 0;
+  .portrait-block {
+    gap: 16px;
+  }
+  .shortcuts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .shortcuts a {
+    width: 100%;
   }
   .panels,
   .snapshot > div:nth-child(2) {
@@ -183,8 +189,6 @@
   }
   .soft,
   .snapshot,
-  .education,
-  .role,
   .topic {
     padding: 18px;
   }
@@ -197,9 +201,6 @@
   }
   .legend span {
     margin-bottom: 4px;
-  }
-  .heading {
-    font-size: 23px;
   }
   section > h2 {
     font-size: 30px;
@@ -224,40 +225,20 @@
     padding-right: 6px;
   }
   .time-row small,
-  .axis,
-  .period.school {
+  .axis {
     font-size: 10px;
   }
-  .axis strong {
-    right: -6px;
+  .axis {
+    margin-right: 18px;
   }
-  .role .identity {
-    flex-wrap: wrap;
-    gap: 10px;
-    font-size: 14px;
+  .time-row {
+    grid-template-columns: var(--left) 1fr 18px;
   }
-  .role .identity h3 {
-    font-size: 17px;
+  .time-row > i {
+    font-size: 10px;
   }
-  .role .identity > div {
-    flex: 1;
-    min-width: 70%;
-  }
-  .role .logo {
-    width: 42px;
-    height: 42px;
-  }
-  .role .badge {
-    margin: 0 auto 0 0;
-    font-size: 12px;
-  }
-  .role summary {
-    position: static;
-    width: max-content;
-    margin-top: 10px;
-  }
-  .role p {
-    font-size: 15px;
+  .expected {
+    margin-right: 18px;
   }
   .stats {
     justify-content: space-between;

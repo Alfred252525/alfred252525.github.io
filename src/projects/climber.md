@@ -1,5 +1,6 @@
 ---
 id: climber
+roles: [frc]
 title: Cage Climbing Claw
 date: "2026"
 period: "2024–26"

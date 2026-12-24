@@ -9,10 +9,14 @@ import "../styles/mobile.css";
 import { profile } from "../data/profile";
 import { base, graphURL } from "../data/work";
 import Social from "./Social.astro";
-const { title = "", home = false } = Astro.props;
+const {
+  title = "",
+  home = false,
+  active = title === "Skill Graph" ? title : "Projects",
+} = Astro.props;
 const links = [
   "About",
-  "Resume",
+  "Experience",
   "Skills",
   "Skill Graph",
   "Projects",
@@ -50,9 +54,7 @@ const links = [
           <a
             data-graph={label === "Skill Graph" && home ? "" : undefined}
             class:list={{
-              active:
-                title === label ||
-                (title && title !== "Skill Graph" && label === "Projects"),
+              active: !home && active === label,
             }}
             href={
               label === "Skill Graph"
@@ -70,6 +72,11 @@ const links = [
     </main>
     <footer>
       Thanks for stopping by 💌
+      <p>
+        <a href={"mailto:" + profile.email + "?subject=Full%20resume%20request"}>
+          Email me for a copy of my full résumé.
+        </a>
+      </p>
       <Social />
     </footer>
     <a href="#top" class="back-top" aria-label="Back to top" hidden>

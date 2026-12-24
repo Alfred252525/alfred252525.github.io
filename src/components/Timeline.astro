@@ -1,0 +1,88 @@
+---
+import { experiences, range, endTime, label } from "../data/experience";
+import { roleURL } from "../data/work";
+import { profile } from "../data/profile";
+
+const now = Date.now();
+const rows = experiences.map((role) => ({
+  role,
+  start: Date.parse(role.start),
+  end: endTime(role.end, now),
+}));
+const firstYear = new Date(
+  Math.min(...rows.map((row) => row.start)),
+).getUTCFullYear();
+const start = Date.UTC(firstYear, 0, 1);
+const finish = Math.max(now, ...rows.map((row) => row.end));
+const years = Array.from(
+  { length: new Date(finish - 1).getUTCFullYear() - firstYear + 1 },
+  (_, i) => firstYear + i,
+);
+const at = (t: number) => (100 * (t - start)) / (finish - start) + "%";
+const interval = (a: number, b: number) => ({
+  left: at(a),
+  width: (100 * (b - a)) / (finish - start) + "%",
+});
+---
+
+<section id="experience">
+  <h2>Experience</h2>
+  <p class="subtitle">
+    Select a school or role to explore the work and projects behind it.
+  </p>
+  <div class="timeline panel" style={{ "--today": at(now) }}>
+    <div class="axis">
+      <strong>Today</strong>
+      {years.map((year) => (
+        <span style={{ left: at(Date.UTC(year, 0, 1)) }}>
+          <b>20</b>
+          {String(year).slice(-2)}
+        </span>
+      ))}
+    </div>
+    {rows.map(({ role, start, end }) => (
+      <a
+        class="time-row"
+        href={roleURL(role.id)}
+        data-role={role.id}
+        aria-label={role.name + ", " + role.title + ", " + range(role)}
+        title={range(role)}
+      >
+        <span class="identity">
+          <span class="logo">
+            <i class={"bi bi-" + role.icon}></i>
+          </span>
+          <span>
+            <strong>
+              {role.id === "education" ? "Georgia Tech" : role.name}
+            </strong>
+            <small>{role.title}</small>
+          </span>
+        </span>
+        <span class="track">
+          {years.slice(1).map((year) => (
+            <i style={{ left: at(Date.UTC(year, 0, 1)) }}></i>
+          ))}
+          {start < now && (
+            <span
+              class:list={["period", { ongoing: !role.end }]}
+              style={interval(start, Math.min(now, end))}
+            ></span>
+          )}
+          {end > now && (
+            <span
+              class="period future"
+              style={interval(Math.max(now, start), end)}
+            ></span>
+          )}
+        </span>
+        <i class="bi bi-chevron-right"></i>
+      </a>
+    ))}
+    {Date.parse(profile.graduation) > now && (
+      <div class="expected">
+        Expected graduation · {label(profile.graduation)}
+      </div>
+    )}
+  </div>
+</section>

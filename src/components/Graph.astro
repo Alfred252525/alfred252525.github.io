@@ -1,7 +1,7 @@
 ---
 import { roles } from "../data/profile";
 import { disciplines, skills, demo, rated } from "../data/skills";
-import { projects, projectURL, base } from "../data/work";
+import { projects, projectURL, roleURL } from "../data/work";
 import Radial from "./Radial.astro";
 import Stats from "./Stats.astro";
 import Breakdown from "./Breakdown.astro";
@@ -19,7 +19,7 @@ const work = [
     id: r.id,
     name: r.name,
     skills: r.skills,
-    href: base + "#" + r.id,
+    href: roleURL(r.id),
   })),
 ];
 const meanings = [

@@ -1,7 +1,9 @@
 ---
 import Layout from "../components/Layout.astro";
 import Social from "../components/Social.astro";
-import Resume from "../components/Resume.astro";
+import Timeline from "../components/Timeline.astro";
+import Experience from "../components/Experience.astro";
+import { experiences } from "../data/experience";
 import Stats from "../components/Stats.astro";
 import Breakdown from "../components/Breakdown.astro";
 import Chips from "../components/Chips.astro";
@@ -10,9 +12,9 @@ import Project from "../components/Project.astro";
 import Graph from "../components/Graph.astro";
 import { profile, interests, roles } from "../data/profile";
 import { disciplines, skills, skillByName, demo, rated } from "../data/skills";
-import { projects, graphURL, projectURL, base } from "../data/work";
+import { projects, graphURL, projectURL, roleURL, base } from "../data/work";
 const shortcuts = [
-  ["briefcase", "Experience", "#resume"],
+  ["briefcase", "Experience", "#experience"],
   ["tools", "Projects", "#projects"],
   ["diagram-3", "Skill graph", graphURL()],
   ["heart", "Interests", "#interests"],
@@ -20,7 +22,7 @@ const shortcuts = [
 const facts = [
   ["mortarboard-fill", "Georgia Tech"],
   ["gear-fill", profile.degree.replace(" in ", " ")],
-  ["calendar-event-fill", "Class of " + profile.graduation.slice(-4)],
+  ["calendar-event-fill", "Class of " + profile.graduation.slice(0, 4)],
 ];
 const top = [...skills].sort((a, b) => b.level - a.level).slice(0, 12);
 const topics = interests.map((t) => ({
@@ -42,22 +44,17 @@ function counts(p: number, r: number) {
   <div class="container">
     <section id="about">
       <div class="intro">
-        <img
-          class="portrait"
-          src={base + profile.portrait}
-          alt={profile.name}
-          width="250"
-          height="250"
-        />
-        <div class="bio">
-          <h1>{profile.greeting}</h1>
-          {profile.intro.map((text) => (
-            <p>{text}</p>
-          ))}
-          <p class="invite">
-            Check out the cards below to learn more about me {" "}
-            <i class="bi bi-arrow-down"></i>
-          </p>
+        <div class="portrait-block">
+          <img
+            class="portrait"
+            src={base + profile.portrait}
+            alt={profile.name}
+            width="250"
+            height="250"
+          />
+          <a class="download" href={base + "Steve-Zhong-Resume.pdf"} download>
+            <i class="bi bi-download"></i> Download Resume
+          </a>
         </div>
         <div class="facts">
           <div>
@@ -70,7 +67,17 @@ function counts(p: number, r: number) {
           </div>
           <Social />
         </div>
+        <div class="bio">
+          <h1>{profile.greeting}</h1>
+          {profile.intro.map((text) => (
+            <p>{text}</p>
+          ))}
+        </div>
       </div>
+      <p class="invite">
+        Check out the cards below to learn more about me {" "}
+        <i class="bi bi-arrow-down"></i>
+      </p>
       <nav class="shortcuts" aria-label="Explore">
         {shortcuts.map(([icon, text, href]) => (
           <a href={href} data-graph={text === "Skill graph" ? "" : undefined}>
@@ -81,7 +88,7 @@ function counts(p: number, r: number) {
       </nav>
       <div class="panels">
         <div class="soft focus">
-          <div class="caption">What I do</div>
+          <div class="caption">My interests</div>
           {profile.focus.map(([icon, name, text, id]) => (
             <a href={"#interest=" + id}>
               <i class={"round bi bi-" + icon}></i>
@@ -114,7 +121,7 @@ function counts(p: number, r: number) {
         </a>
       </div>
     </section>
-    <Resume />
+    <Timeline />
     <section id="skills">
       <h2>Skills</h2>
       <p class="subtitle">
@@ -215,7 +222,9 @@ function counts(p: number, r: number) {
             ))}
           </div>
           {t.jobs.map((r) => (
-            <a href={"#" + r.id}>{r.name} →</a>
+            <a href={roleURL(r.id)} data-role={r.id}>
+              {r.name} →
+            </a>
           ))}
         </div>
       ))}
@@ -233,6 +242,9 @@ function counts(p: number, r: number) {
     </div>
     <div class="drawer-body">
       <Graph />
+      {experiences.map((role) => (
+        <Experience role={role} />
+      ))}
       {projects.map((project) => (
         <Project project={project} />
       ))}

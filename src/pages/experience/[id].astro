@@ -1,0 +1,13 @@
+---
+import { experiences } from "../../data/experience";
+import Experience from "../../components/Experience.astro";
+import Layout from "../../components/Layout.astro";
+export function getStaticPaths() {
+  return experiences.map((role) => ({ params: { id: role.id } }));
+}
+const role = experiences.find((role) => role.id === Astro.params.id)!;
+---
+
+<Layout title={role.name} active="Experience">
+  <Experience role={role} standalone />
+</Layout>

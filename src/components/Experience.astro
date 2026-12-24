@@ -1,0 +1,60 @@
+---
+import { experiences, range } from "../data/experience";
+import { base, projects, graphURL, projectURL } from "../data/work";
+import Chips from "./Chips.astro";
+interface Props {
+  role: (typeof experiences)[number];
+  standalone?: boolean;
+}
+const { role, standalone } = Astro.props;
+const related = projects.filter((project) => project.roles?.includes(role.id));
+---
+
+<article class="story experience" data-role-id={role.id}>
+  {standalone && (
+    <a class="all" href={base + "#experience"}>
+      ← All experience
+    </a>
+  )}
+  <div class="caption">
+    {role.id === "education" ? "Education" : "Experience"} · {range(role)}
+  </div>
+  <h1>{role.title}</h1>
+  <div class="employer">
+    <i class={"bi bi-" + role.icon}></i> {role.name}
+    {role.location && " · " + role.location}
+  </div>
+  <p>{role.summary}</p>
+  <ul>
+    {role.details.map((detail) => (
+      <li>{detail}</li>
+    ))}
+  </ul>
+  {related.length > 0 && (
+    <>
+      <h2>Related projects</h2>
+      <div class="related">
+        {related.map((p) => (
+          <a href={projectURL(p.id)} data-project={p.id}>
+            <img
+              width="800"
+              height="500"
+              src={base + p.media[0].file}
+              loading="lazy"
+              alt=""
+            />
+            <strong>{p.title} →</strong>
+            <span>{p.summary}</span>
+          </a>
+        ))}
+      </div>
+    </>
+  )}
+  <div class="caption">Skills</div>
+  <Chips names={role.skills} />
+  {role.id !== "education" && (
+    <a class="action outline" data-graph href={graphURL("role", role.id)}>
+      <i class="bi bi-diagram-3"></i> Explore these skills
+    </a>
+  )}
+</article>

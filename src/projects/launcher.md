@@ -1,5 +1,6 @@
 ---
 id: launcher
+roles: [frc]
 title: Robot Launcher Prototypes
 date: "2026"
 period: "2024–26"

@@ -11,6 +11,7 @@ export type Project = {
   featured?: boolean;
   skills: string[];
   interests: string[];
+  roles?: string[];
   media: { file: string; caption: string }[];
   draft?: boolean;
 };
@@ -23,6 +24,12 @@ export const projects = Object.values(entries)
   .map(({ frontmatter, Content }) => ({ ...frontmatter, Content }))
   .sort((a, b) => b.date.localeCompare(a.date));
 
+for (const project of projects) {
+  for (const id of project.roles ?? []) {
+    if (!roles.some((role) => role.id === id))
+      throw new Error("Unknown role: " + id);
+  }
+}
 for (const item of [...projects, ...roles]) {
   for (const name of item.skills)
     if (!skillByName.has(name)) throw new Error("Unknown skill: " + name);
@@ -32,6 +39,7 @@ for (const item of [...projects, ...roles]) {
 }
 export const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 export const projectURL = (id: string) => base + "projects/" + id + ".html";
+export const roleURL = (id: string) => base + "experience/" + id + ".html";
 export const graphURL = (key = "", value = "") =>
   base +
   "skills.html" +

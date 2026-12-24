@@ -1,5 +1,6 @@
 ---
 id: model-comparison
+roles: [akulian]
 title: Comparing Predictive Models
 date: "2026-02"
 context: Akulian Lab · UNC Chapel Hill

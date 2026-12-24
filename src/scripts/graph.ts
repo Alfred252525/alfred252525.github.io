@@ -121,6 +121,7 @@ function init(root: HTMLElement) {
     const link = add(selection, "a", w.name + " →");
     link.href = w.href;
     if (w.key === "project") link.dataset.project = w.id;
+    else link.dataset.role = w.id;
   }
   function render() {
     const view = state.get("view") || "Graph";
