@@ -2,6 +2,7 @@
 import { experiences, range } from "../data/experience";
 import { base, projects, graphURL, projectURL } from "../data/work";
 import Chips from "./Chips.astro";
+import Coursework from "./Coursework.astro";
 interface Props {
   role: (typeof experiences)[number];
   standalone?: boolean;
@@ -24,12 +25,18 @@ const related = projects.filter((project) => project.roles?.includes(role.id));
     <i class={"bi bi-" + role.icon}></i> {role.name}
     {role.location && " · " + role.location}
   </div>
-  <p>{role.summary}</p>
-  <ul>
-    {role.details.map((detail) => (
-      <li>{detail}</li>
-    ))}
-  </ul>
+  {role.id === "education" ? (
+    <Coursework />
+  ) : (
+    <>
+      <p>{role.summary}</p>
+      <ul>
+        {role.details.map((detail) => (
+          <li>{detail}</li>
+        ))}
+      </ul>
+    </>
+  )}
   {related.length > 0 && (
     <>
       <h2>Related projects</h2>

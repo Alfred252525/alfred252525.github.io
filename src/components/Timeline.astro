@@ -27,9 +27,22 @@ const interval = (a: number, b: number) => ({
 
 <section id="experience">
   <h2>Experience</h2>
-  <p class="subtitle">
-    Select a school or role to explore the work and projects behind it.
-  </p>
+  <a class="degree-card" href={roleURL("education")} data-role="education">
+    <span class="school-mark" aria-hidden="true">
+      GT
+    </span>
+    <span class="degree-info">
+      <strong>{profile.degree}</strong>
+      <span>{profile.school} · Atlanta, GA</span>
+      <span class="degree-meta">
+        <span>Expected {label(profile.graduation)}</span>Faculty Honors · Fall
+        2026
+      </span>
+    </span>
+    <span class="course-link">
+      View coursework <i class="bi bi-arrow-right"></i>
+    </span>
+  </a>
   <div class="timeline panel" style={{ "--today": at(now) }}>
     <div class="axis">
       <strong>Today</strong>

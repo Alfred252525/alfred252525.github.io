@@ -1,0 +1,49 @@
+---
+import { terms } from "../data/courses";
+import "../styles/education.css";
+import { projectURL, projects } from "../data/work";
+const count = terms.reduce((sum, term) => sum + term.courses.length, 0);
+const lamp = projects.find((p) => p.id === "pearl-lotus");
+---
+
+<div class="coursework">
+  <p>
+    Faculty Honors · Fall 2026
+    <br />
+    Certified SOLIDWORKS Associate (CSWA)
+  </p>
+  <fieldset>
+    <legend>Coursework</legend>
+    <label>
+      <input type="radio" name="course-list" value="relevant" checked />
+      Relevant coursework
+    </label>
+    <label>
+      <input type="radio" name="course-list" value="all" />
+      All courses ({count})
+    </label>
+  </fieldset>
+  {terms.map((term) => (
+    <div class="term">
+      <h3>
+        {term.title}
+        <small>{term.status}</small>
+      </h3>
+      <dl>
+        {term.courses.map(([code, name, relevant]) => (
+          <div class:list={{ elective: !relevant }}>
+            <dt>{code}</dt>
+            <dd>
+              {name}
+              {code === "ME 1670" && lamp && (
+                <a data-project={lamp.id} href={projectURL(lamp.id)}>
+                  {lamp.title} →
+                </a>
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  ))}
+</div>

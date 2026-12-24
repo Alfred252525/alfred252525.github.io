@@ -21,7 +21,8 @@ Open [the local site](http://127.0.0.1:4321/). Press Ctrl+C to stop. Development
 
 - Put a headshot in `public/images/` and set `portrait` in `src/data/profile.ts` to a path such as `images/steve.jpg`. That file also holds the intro, contact links, experience and interests.
 - Edit or duplicate a Markdown file in `src/projects/`. Keep each ID unique and stable. Use a quoted date for sorting, an optional display period, existing skill names and interest IDs. The first media entry is the cover. Use a landscape image with an 8∶5 crop and update its caption. Add more entries for a gallery. Set `draft: true` to omit a project. Everything in `public/` is copied to the build, so keep private files outside it.
-- Edit disciplines, branches and optional self-ratings in `src/data/skills.ts`. Omitted ratings appear as hollow nodes. Without ratings the Bars view counts linked projects and roles. The example ratings never ship.
+- Update terms and classes in `src/data/courses.ts`. Add `true` after a course title to include it in Relevant coursework. All courses includes every entry.
+- Edit disciplines, branches and optional self-ratings in `src/data/skills.ts`. When some skills have ratings, hollow nodes indicate unrated skills. Without ratings, nodes of the same depth have equal size and the Bars view counts linked projects and roles. The example ratings never ship.
 - Change colors and fonts in `src/styles/theme.css`. Graph category colors live in `src/data/skills.ts`.
 
 ## Check and build

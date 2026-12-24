@@ -18,8 +18,16 @@ function init(root: HTMLElement) {
   const maximum = rated ? 5 : Math.max(1, ...skills.map(barValue));
   const standalone = modal?.querySelector<HTMLAnchorElement>(".permalink");
   const svg = root.querySelector<SVGSVGElement>(".radial")!;
-  const nodes = Array.from(svg.querySelectorAll<SVGGElement>("g"));
-  const edges = svg.querySelectorAll("line");
+  const nodes = Array.from(svg.querySelectorAll<SVGGElement>("[data-node]"));
+  const edges = svg.querySelectorAll("path");
+  const tip = root.querySelector<HTMLElement>(".node-tip")!;
+  const toggle = root.querySelector<HTMLButtonElement>(".toggle-filters")!;
+  const filters = root.querySelector<HTMLElement>("#work-filters")!;
+  const applied = root.querySelector<HTMLElement>(".applied")!;
+  toggle.onclick = () => {
+    filters.hidden = !filters.hidden;
+    toggle.setAttribute("aria-expanded", String(!filters.hidden));
+  };
   const search = root.querySelector("input")!;
   const selection = root.querySelector<HTMLElement>(".selection")!;
   const overview = root.querySelector<HTMLElement>(".overview")!;
@@ -27,10 +35,12 @@ function init(root: HTMLElement) {
   const alt = root.querySelector<HTMLElement>(".alternates")!;
   const buttons = root.querySelectorAll<HTMLButtonElement>("[data-filter]");
   let state = new URLSearchParams();
-  let size = 880,
+  const initialSize = svg.viewBox.baseVal.width;
+  let size = initialSize,
     x = 0,
     y = 0;
   function viewport() {
+    tip.hidden = true;
     svg.setAttribute(
       "viewBox",
       [x - size / 2, y - size / 2, size, size].join(" "),
@@ -38,7 +48,9 @@ function init(root: HTMLElement) {
   }
   function zoom(factor: number, dx = 0, dy = 0) {
     const old = size;
-    size = factor ? Math.min(1320, Math.max(100, size / factor)) : 880;
+    size = factor
+      ? Math.min(initialSize * 1.4, Math.max(110, size / factor))
+      : initialSize;
     x = factor ? x + dx * (old - size) : 0;
     y = factor ? y + dy * (old - size) : 0;
     viewport();
@@ -65,6 +77,7 @@ function init(root: HTMLElement) {
     return Math.hypot(a.x - b.x, a.y - b.y);
   };
   svg.onpointerdown = (e) => {
+    tip.hidden = true;
     if (!pointers.size) moved = false;
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
   };
@@ -124,6 +137,7 @@ function init(root: HTMLElement) {
     else link.dataset.role = w.id;
   }
   function render() {
+    tip.hidden = true;
     const view = state.get("view") || "Graph";
     const query = (state.get("q") || "").toLowerCase().trim();
     const matches = work.filter((w) => w.name.toLowerCase().includes(query));
@@ -150,19 +164,41 @@ function init(root: HTMLElement) {
       standalone.href =
         root.querySelector<HTMLAnchorElement>(".breakdown a")!.pathname +
         params;
+    applied.replaceChildren();
+    let activeFilters = 0;
     buttons.forEach((b) => {
       const key = b.dataset.filter!;
-      b.setAttribute(
-        "aria-pressed",
-        String((key === "view" ? view : state.get(key)) === b.value),
-      );
+      const pressed = (key === "view" ? view : state.get(key)) === b.value;
+      b.setAttribute("aria-pressed", String(pressed));
+      if (pressed && filters.contains(b)) {
+        activeFilters++;
+        const chip = add(applied, "button", b.textContent!.trim() + " ×");
+        chip.setAttribute(
+          "aria-label",
+          "Remove " + b.textContent!.trim() + " filter",
+        );
+        chip.onclick = () => choose(key, b.value);
+      }
     });
+    toggle.querySelector("span")!.textContent = activeFilters
+      ? "(" + activeFilters + ")"
+      : "";
+    applied.hidden = !activeFilters;
     nodes.forEach((node, i) => {
       const name = node.dataset.node!;
       const on = active.has(name) || groups.has(name) || branches.has(name);
-      node.style.opacity = on ? "1" : ".17";
-      edges[i].style.opacity = on ? ".34" : ".065";
+      const inPath =
+        !!selected &&
+        [selected.name, selected.branch, selected.discipline].includes(name);
+      node.classList.toggle("muted", !on && !inPath);
+      edges[i].classList.toggle("muted", !on && !inPath);
+      edges[i].classList.toggle("highlight", inPath);
+      node.classList.toggle("highlight", inPath);
       node.classList.toggle("selected", selected?.name === name);
+      node.setAttribute(
+        "aria-pressed",
+        String(selected?.name === name || state.get("discipline") === name),
+      );
       node.setAttribute("tabindex", on ? "0" : "-1");
     });
     alt.hidden = view === "Graph";
@@ -263,9 +299,34 @@ function init(root: HTMLElement) {
       }),
   );
   nodes.forEach((node) => {
+    function showTip() {
+      if (pointers.size) return;
+      const { node: name, group, branch } = node.dataset;
+      const bounds = svg.getBoundingClientRect();
+      const circle = node.querySelector("circle")!.getBoundingClientRect();
+      const label = branch && name !== branch ? branch : group;
+      tip.textContent = name === group ? name! : label + " · " + name;
+      tip.hidden = false;
+      const left =
+        circle.left - bounds.left + (circle.width - tip.offsetWidth) / 2;
+      tip.style.left =
+        Math.max(6, Math.min(left, bounds.width - tip.offsetWidth - 6)) + "px";
+      let top = circle.top - bounds.top - tip.offsetHeight - 10;
+      if (top < 6) top = circle.bottom - bounds.top + 10;
+      tip.style.top = top + "px";
+    }
+    node.onpointerenter = showTip;
+    node.onfocus = showTip;
+    node.onblur = node.onpointerleave = () => {
+      tip.hidden = true;
+    };
     const pick = () => {
       choose(node.dataset.kind!, node.dataset.node!);
-      if (innerWidth < 992) selection.scrollIntoView({ block: "nearest" });
+      if (
+        selection.getBoundingClientRect().top >=
+        svg.getBoundingClientRect().bottom
+      )
+        selection.scrollIntoView({ block: "nearest" });
     };
     node.onclick = () => {
       if (!moved) pick();

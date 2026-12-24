@@ -9,11 +9,8 @@ export const experiences = [
     start: profile.start,
     end: profile.graduation,
     icon: "mortarboard-fill",
-    summary: "I’m studying mechanical engineering at Georgia Tech.",
-    details: [
-      "Coursework includes Engineering Graphics, Statics, Multivariable Calculus and Linear Algebra.",
-      "Certified SOLIDWORKS Associate (CSWA).",
-    ],
+    summary: "",
+    details: [],
     skills: ["Engineering drawings", "Statics", "SOLIDWORKS", "CAD"],
   },
   ...roles,

@@ -142,37 +142,61 @@ section {
 }
 .intro {
   display: grid;
-  grid-template-columns: 230px 216px minmax(0, 1fr);
+  grid-template-columns: 240px minmax(0, 1fr);
   align-items: center;
-  gap: 40px;
+  gap: clamp(32px, 5vw, 68px);
+  max-width: 1110px;
+  margin-inline: auto;
 }
 .portrait-block {
   display: grid;
   justify-items: center;
-  gap: 22px;
+  gap: 15px;
+  text-align: center;
+}
+.portrait {
+  width: 160px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 6px solid white;
+  border-radius: 50%;
+  box-shadow: 0 8px 26px rgb(49 72 98 / 16%);
+}
+.facts {
+  display: grid;
+  gap: 2px;
+  font-size: 14px;
+}
+.facts strong {
+  color: var(--navy);
+  font: 700 16px/1.4 var(--title);
+}
+.profile-actions,
+.profile-actions .social {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.profile-actions .social a {
+  width: 34px;
+  height: 34px;
+  font-size: 15px;
 }
 .download {
   background: var(--accent);
   color: white;
-  border-radius: 24px;
-  padding: 10px 20px;
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  border-radius: 22px;
+  font-size: 14px;
   font-weight: 600;
-  font-size: 15px;
+  height: 34px;
+  gap: 7px;
+  padding: 0 14px;
 }
 .download:hover {
   background: var(--navy);
-  transform: translateY(-2px);
-}
-.portrait {
-  border: 8px solid white;
-  border-radius: 50%;
-  box-shadow: 0 12px 40px rgb(49 72 98 / 18%);
-  aspect-ratio: 1;
-  object-fit: cover;
-  width: 230px;
 }
 .bio {
   font: 400 16.8px/1.7 var(--copy);
@@ -194,27 +218,6 @@ section {
   font-weight: 700;
   color: var(--accent);
 }
-.facts {
-  justify-self: center;
-  width: 100%;
-}
-.facts > div:first-child {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.facts span {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 11px;
-  border-radius: 24px;
-  color: var(--navy);
-  background: color-mix(in srgb, var(--accent) 8%, white);
-  font-size: 13px;
-  font-weight: 500;
-}
-.facts i,
 .chips .bi {
   color: var(--accent);
 }
@@ -517,7 +520,13 @@ section > h2::after {
   width: 26px;
   border-top: 2px dashed var(--accent);
 }
+.period.ongoing,
+.period:has(+ .future) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
 .ongoing:after {
+  z-index: 1;
   content: "";
   position: absolute;
   right: -6px;
