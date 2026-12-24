@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>burp-sectivai - AI Security Review for Burp Suite Traffic</title>
+<meta name="description" content="burp-sectivai is a skill-driven AI security review tool for Burp Suite. Pick captured traffic and a review goal like IDOR, XSS, SQLi or SSRF, and get a severity dashboard with description, steps to reproduce, impact, PoC, CWE/CVE and HTML, MD or JSON export.">
+<meta name="keywords" content="burp-sectivai, Burp Suite extension, AI security review, IDOR, XSS, SQLi, SSRF, vulnerability report, severity dashboard, CWE, CVE, proof of concept, Montoya API, Kotlin Swing, security testing, web app security">
+<meta name="author" content="Alfred252525">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="burp-sectivai - AI Security Review for Burp Suite Traffic">
+<meta property="og:description" content="Pick captured traffic and a review goal, then get a full severity dashboard with description, steps to reproduce, impact, PoC, CWE/CVE and HTML, MD or JSON export.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://github.com/Alfred252525/burp-sectivai">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="burp-sectivai - AI Security Review for Burp Suite Traffic">
+<meta name="twitter:description" content="Skill-driven AI security review for Burp Suite with a severity dashboard and HTML, MD and JSON export.">
+</head>
+<body style="margin:0; padding:0; background-color:#f4f6fb; font-family:'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#1f2430; line-height:1.7;">
+
+<div style="max-width:900px; margin:0 auto; padding:clamp(20px,5vw,48px) clamp(16px,4vw,32px);">
+
+  <header style="text-align:center; padding:clamp(24px,5vw,48px) clamp(16px,4vw,32px); background-color:#ffffff; border-radius:18px; box-shadow:0 8px 28px rgba(24,32,64,0.09); margin-bottom:36px;">
+    <h1 style="font-size:clamp(1.6rem,4.4vw,2.4rem); line-height:1.25; margin:0 0 14px 0; font-weight:800; color:#111827;">🛡️ burp-sectivai - Turn Captured Traffic Into Security Reports</h1>
+    <p style="font-size:clamp(1rem,2.2vw,1.12rem); color:#4b5563; margin:0 0 26px 0; max-width:680px; margin-left:auto; margin-right:auto;">Sectiv is a skill-driven AI security review for Burp Suite. Pick captured traffic and a review goal such as IDOR, XSS, SQLi or SSRF, and get a severity dashboard with description, steps to reproduce, impact, PoC, CWE/CVE and HTML, MD or JSON export.</p>
+    <a href="https://github.com/Alfred252525/burp-sectivai" style="display:inline-block; padding:16px 34px; background-color:#7c3aed; color:#ffffff; text-decoration:none; font-size:1.05rem; font-weight:700; border-radius:12px; box-shadow:0 6px 18px rgba(124,58,237,0.35);">⬇️ Download burp-sectivai</a>
+    <p style="margin:18px 0 0 0; font-size:0.92rem; color:#6b7280;">Visit this link to download the application.</p>
+  </header>
+
+  <main>
+
+    <section style="background-color:#ffffff; border-radius:16px; padding:clamp(20px,4vw,34px); box-shadow:0 6px 20px rgba(24,32,64,0.07); margin-bottom:28px;">
+      <h2 style="font-size:clamp(1.3rem,3vw,1.65rem); margin:0 0 16px 0; color:#111827; font-weight:750;">🔍 What Is burp-sectivai?</h2>
+      <p style="margin:0 0 16px 0; color:#374151;">burp-sectivai is an end-user application that runs inside Burp Suite and performs a guided security review of the web traffic you have already captured. Instead of reading through hundreds of requests and responses by hand, you select the traffic that interests you, choose a review goal, and the tool produces a structured security report for you.</p>
+      <p style="margin:0 0 16px 0; color:#374151;">The application is built with Kotlin and Swing on the Montoya API, which means it plugs into Burp Suite and behaves like a native, responsive desktop panel. You do not need to write code, configure a server, or manage a database. Everything is presented in a simple, visual dashboard that anyone on a security or quality assurance team can read and share.</p>
+      <p style="margin:0; color:#374151;">The output is designed to be immediately useful: every finding comes with a plain-language description, clear steps to reproduce, a statement of real-world impact, a proof of concept, and the matching CWE or CVE reference. When you are ready, you export the report in HTML, Markdown or JSON and hand it to your team.</p>
+    </section>
+
+    <section style="background-color:#ffffff; border-radius:16px; padding:clamp(20px,4vw,34px); box-shadow:0 6px 20px rgba(24,32,64,0.07); margin-bottom:28px;">
+      <h2 style="font-size:clamp(1.3rem,3vw,1.65rem); margin:0 0 16px 0; color:#111827; font-weight:750;">✨ Key Features</h2>
+      <ul style="margin:0; padding-left:22px; color:#374151;">
+        <li style="margin-bottom:12px;"><strong style="color:#111827;">Skill-driven review goals</strong> — Choose the kind of weakness you want to look for, such as IDOR, XSS, SQLi or SSRF. The review focuses on that goal so the results stay relevant.</li>
+        <li style="margin-bottom:12px;"><strong style="color:#111827;">Traffic selection</strong> — Pick the captured requests and responses you care about, then review exactly that slice of traffic.</li>
+        <li style="margin-bottom:12px;"><strong style="color:#111827;">Severity dashboard</strong> — Findings are grouped and colour-coded by severity so you can see the risky items first.</li>
+        <li style="margin-bottom:12px;"><strong style="color:#111827;">Complete finding write-ups</strong> — Each issue includes a description, steps to reproduce, impact, and a proof of concept.</li>
+        <li style="margin-bottom:12px;"><strong style="color:#111827;">Standards references</strong> — Findings are mapped to CWE and CVE references so your report speaks the industry language.</li>
+        <li style="margin-bottom:0;"><strong style="color:#111827;">Flexible export</strong> — Save the report as HTML for reading, Markdown for documentation, or JSON for automation.</li>
+      </ul>
+    </section>
+
+    <section style="background-color:#ffffff; border-radius:16px; padding:clamp(20px,4vw,34px); box-shadow:0 6px 20px rgba(24,32,64,0.07); margin-bottom:28px;">
+      <h2 style="font-size:clamp(1.3rem,3vw,1.65rem); margin:0 0 16px 0; color:#111827; font-weight:750;">📥 Download &amp; Setup</h2>
+      <p style="margin:0 0 16px 0; color:#374151;">Getting burp-sectivai is simple and free. The project lives on GitHub, so you do not need any special download tool. Follow the steps below in order and you will be up and running in a few minutes.</p>
+      <ol style="margin:0 0 22px 0; padding-left:22px; color:#374151;">
+        <li style="margin-bottom:12px;">Open your web browser and go to the download page: <a href="https://github.com/Alfred252525/burp-sectivai" style="color:#7c3aed; font-weight:600; text-decoration:underline;">https://github.com/Alfred252525/burp-sectivai</a></li>
+        <li style="margin-bottom:12px;">Visit this link to download the application. This is the official page for burp-sectivai, and it is the only place you need to go.</li>
+        <li style="margin-bottom:12px;">Follow the download instructions shown on that page to save the application to your computer.</li>
+        <li style="margin-bottom:0;">Once the download is complete, return to this guide and continue with the next section to start using the tool.</li>
+      </ol>
+      <div style="text-align:center;">
+        <a href="https://github.com/Alfred252525/burp-sectivai" style="display:inline-block; padding:16px 34px; background-color:#0ea5a4; color:#ffffff; text-decoration:none; font-size:1.05rem; font-weight:700; border-radius:12px; box-shadow:0 6px 18px rgba(14,165,164,0.35);">⬇️ Get burp-sectivai Now</a>
+      </div>
+    </section>
+
+    <section style="background-color:#ffffff; border-radius:16px; padding:clamp(20px,4vw,34px); box-shadow:0 6px 20px rgba(24,32,64,0.07); margin-bottom:28px;">
+      <h2 style="font-size:clamp(1.3rem,3vw,1.65rem); margin:0 0 16px 0; color:#111827; font-weight:750;">🚀 Getting Started</h2>
+      <p style="margin:0 0 16px 0; color:#374151;">Once you have downloaded burp-sectivai, this is how a typical session looks. Each step is written for someone who has never used a security review tool before.</p>
+      <ol style="margin:0; padding-left:22px; color:#374151;">
+        <li style="margin-bottom:14px;"><strong style="color:#111827;">Open Burp Suite.</strong> Start Burp Suite the same way you normally do. burp-sectivai works alongside your existing setup.</li>
+        <li style="margin-bottom:14px;"><strong style="color:#111827;">Load the tool.</strong> Follow the loading instructions on the download page to add burp-sectivai to Burp Suite. A new Sectiv panel appears inside the application.</li>
+        <li style="margin-bottom:14px;"><strong style="color:#111827;">Capture some traffic.</strong> Browse the application you want to review while Burp Suite records the requests and responses. If you already have saved traffic, you can use that instead.</li>
+        <li style="margin-bottom:14px;"><strong style="color:#111827;">Select the traffic you care about.</strong> In the Sectiv panel, pick the captured requests you want reviewed. You can choose a single request or a whole group.</li>
+        <li style="margin-bottom:14px;"><strong style="color:#111827;">Choose your review goal.</strong> Pick a goal such as IDOR, XSS, SQLi or SSRF. This tells the tool what kind of weakness to focus on.</li>
+        <li style="margin-bottom:14px;"><strong style="color:#111827;">Start the review.</strong> Run the review and wait a moment while the findings are prepared.</li>
+        <li style="margin-bottom:14px;"><strong style="color:#111827;">Read the severity dashboard.</strong> Review the findings sorted by severity. Open any item to read the description, steps to reproduce, impact, proof of concept, and CWE or CVE reference.</li>
+        <li style="margin-bottom:0;"><strong style="color:#111827;">Export your report.</strong> Choose HTML, Markdown or JSON and save the report to share with your team or attach to a ticket.</li>
+      </ol>
+    </section>
+
+    <section style="background-color:#ffffff; border-radius:16px; padding:clamp(20px,4vw,34px); box-shadow:0 6px 20px rgba(24,32,64,0.07); margin-bottom:28px;">
+      <h2 style="font-size:clamp(1.3rem,3vw,1.65rem); margin:0 0 16px 0; color:#111827; font-weight:750;">🎯 Review Goals Explained</h2>
+      <p style="margin:0 0 16px 0; color:#374151;">A review goal is simply the type of weakness you want burp-sectivai to look for. Choosing a clear goal keeps the report focused and easy to act on.</p>
+      <ul style="margin:0; padding-left:22px; color:#374151;">
+        <li style="margin-bottom:12px;"><strong style="color:#111827;">IDOR</strong> — Checks whether one user can reach another user's data by changing an identifier in a request.</li>
+        <li style="margin-bottom:12px;"><strong style="color:#111827;">XSS</strong> — Looks for places where user-supplied content could be shown as executable script in a page.</li>
+        <li style="margin-bottom:12px;"><strong style="color:#111827;">SQLi</strong> — Reviews inputs that may be passed unsafely into database queries.</li>
+        <li style="margin-bottom:12px;"><strong style="color:#111827;">SSRF</strong> — Reviews requests where a server might be tricked into contacting an address of the attacker's choosing.</li>
+        <li style="margin-bottom:0;"><strong style="color:#111827;">And more</strong> — Additional goals can be added as the project grows, so the same panel can support new review types over time.</li>
+      </ul>
+    </section>
+
+    <section style="background-color:#ffffff; border-radius:16px; padding:clamp(20px,4vw,34px); box-shadow:0 6px 20px rgba(24,32,64,0.07); margin-bottom:28px;">
+      <h2 style="font-size:clamp(1.3rem,3vw,1.65rem); margin:0 0 16px 0; color:#111827; font-weight:750;">📤 Export Formats</h2>
+      <p style="margin:0 0 16px 0; color:#374151;">Every review can be saved in the format that fits your workflow. All three formats contain the same findings, so nothing is lost when you switch between them.</p>
+      <ul style="margin:0; padding-left:22px; color:#374151;">
+        <li style="margin-bottom:12px;"><strong style="color:#111827;">HTML</strong> — A styled, ready-to-read report you can open in any browser or print to PDF for a client.</li>
+        <li style="margin-bottom:12px;"><strong style="color:#111827;">Markdown</strong> — A clean text format that fits perfectly into documentation sites, wikis and pull request notes.</li>
+        <li style="margin-bottom:0;"><strong style="color:#111827;">JSON</strong> — A structured format for teams that want to feed findings into their own dashboards or tracking systems.</li>
+      </ul>
+    </section>
+
+    <section style="background-color:#ffffff; border-radius:16px; padding:clamp(20px,4vw,34px); box-shadow:0 6px 20px rgba(24,32,64,0.07); margin-bottom:28px;">
+      <h2 style="font-size:clamp(1.3rem,3vw,1.65rem); margin:0 0 16px 0; color:#111827; font-weight:750;">👥 Who Is This For?</h2>
+      <p style="margin:0 0 16px 0; color:#374151;">burp-sectivai is made for anyone who needs to turn captured web traffic into a clear, shareable security report without spending hours writing it up by hand.</p>
+      <ul style="margin:0; padding-left:22px; color:#374151;">
+        <li style="margin-bottom:12px;"><strong style="color:#111827;">Security testers</strong> who want a fast first pass over captured traffic before manual verification.</li>
+        <li style="margin-bottom:12px;"><strong style="color:#111827;">Developers</strong> who need to understand what a finding means and exactly how to reproduce it.</li>
+        <li style="margin-bottom:12px;"><strong style="color:#111827;">Quality assurance teams</strong> who want consistent, well-written reports attached to their tickets.</li>
+        <li style="margin-bottom:0;"><strong style="color:#111827;">Students and learners</strong> who are practising web security and want to see how findings are documented professionally.</li>
+      </ul>
+    </section>
+
+    <section style="background-color:#ffffff; border-radius:16px; padding:clamp(20px,4vw,34px); box-shadow:0 6px 20px rgba(24,32,64,0.07); margin-bottom:28px;">
+      <h2 style="font-size:clamp(1.3rem,3vw,1.65rem); margin:0 0 16px 0; color:#111827; font-weight:750;">💡 Tips for Better Results</h2>
+      <ul style="margin:0; padding-left:22px; color:#374151;">
+        <li style="margin-bottom:12px;">Review a small, focused set of requests at a time. A tight selection gives clearer findings than a huge one.</li>
+        <li style="margin-bottom:12px;">Choose one review goal per run. Running separate reviews for IDOR and XSS gives two tidy reports instead of one crowded one.</li>
+        <li style="margin-bottom:12px;">Always confirm findings yourself before sharing a report. Automated reviews are a strong starting point, not the final word.</li>
+        <li style="margin-bottom:12px;">Export to Markdown when you want to drop the report into existing documentation, and to HTML when you want something readable for a client.</li>
+        <li style="margin-bottom:0;">Keep your Burp Suite traffic saved so you can re-run a review later after the application changes.</li>
+      </ul>
+    </section>
+
+    <section style="background-color:#ffffff; border-radius:16px; padding:clamp(20px,4vw,34px); box-shadow:0 6px 20px rgba(24,32,64,0.07); margin-bottom:28px;">
+      <h2 style="font-size:clamp(1.3rem,3vw,1.65rem); margin:0 0 16px 0; color:#111827; font-weight:750;">🛠️ Troubleshooting</h2>
+      <p style="margin:0 0 16px 0; color:#374151;">If something does not work as expected, these common situations usually explain it.</p>
+      <ul style="margin:0; padding-left:22px; color:#374151;">
+        <li style="margin-bottom:12px;"><strong style="color:#111827;">The Sectiv panel is not visible.</strong> Make sure the tool was loaded into Burp Suite using the instructions on the download page, then restart Burp Suite and check again.</li>
+        <li style="margin-bottom:12px;"><strong style="color:#111827;">No traffic appears in the list.</strong> Confirm that Burp Suite is recording traffic and that you have browsed the application you want to review while recording was active.</li>
+        <li style="margin-bottom:12px;"><strong style="color:#111827;">The review finishes with no findings.</strong> Try a broader selection of requests or a different review goal, since a narrow selection may simply contain nothing matching that goal.</li>
+        <li style="margin-bottom:12px;"><strong style="color:#111827;">The export file looks empty.</strong> Run the review again and export after results appear in the dashboard.</li>
+        <li style="margin-bottom:0;"><strong style="color:#111827;">Something else is wrong.</strong> Visit the project page and open an issue describing what happened, including the steps you took. That helps the maintainer fix it quickly.</li>
+      </ul>
+    </section>
+
+    <section style="background-color:#ffffff; border-radius:16px; padding:clamp(20px,4vw,34px); box-shadow:0 6px 20px rgba(24,32,64,0.07); margin-bottom:28px;">
+      <h2 style="font-size:clamp(1.3rem,3vw,1.65rem); margin:0 0 16px 0; color:#111827; font-weight:750;">🤝 Support &amp; Feedback</h2>
+      <p style="margin:0 0 16px 0; color:#374151;">burp-sectivai is an open project, and feedback makes it better. If you find a bug, have an idea for a new review goal, or want to suggest an export format, share it on the project page. Clear descriptions and examples are always welcome.</p>
+      <p style="margin:0; color:#374151;">You can also star the repository if the tool saves you time. Stars help other people discover the project.</p>
+    </section>
+
+    <section style="background-color:#ffffff; border-radius:16px; padding:clamp(20px,4vw,34px); box-shadow:0 6px 20px rgba(24,32,64,0.07); margin-bottom:28px;">
+      <h2 style="font-size:clamp(1.3rem,3vw,1.65rem); margin:0 0 16px 0; color:#111827; font-weight:750;">❓ Frequently Asked Questions</h2>
+      <p style="margin:0 0 10px 0; color:#111827; font-weight:650;">Do I need to know how to program?</p>
+      <p style="margin:0 0 18px 0; color:#374151;">No. burp-sectivai is a visual panel inside Burp Suite. You select traffic, choose a goal, and read the dashboard.</p>
+      <p style="margin:0 0 10px 0; color:#111827; font-weight:650;">Does it replace manual testing?</p>
+      <p style="margin:0 0 18px 0; color:#374151;">No. It speeds up the review and standardises the write-up. Manual verification is still the right final step before you share findings.</p>
+      <p style="margin:0 0 10px 0; color:#111827; font-weight:650;">Can I share the reports with clients?</p>
+      <p style="margin:0 0 18px 0; color:#374151;">Yes. The HTML export is designed for reading and printing, and the Markdown and JSON exports are easy to hand over or archive.</p>
+      <p style="margin:0 0 10px 0; color:#111827; font-weight:650;">Is it free to download?</p>
+      <p style="margin:0; color:#374151;">Yes. Visit the project page to download the application and see the current details.</p>
+    </section>
+
+  </main>
+
+  <footer style="text-align:center; padding:26px 16px; color:#6b7280; font-size:0.92rem; border-top:1px solid #e5e7eb; margin-top:12px;">
+    <p style="margin:0 0 8px 0;">burp-sectivai — skill-driven AI security review for Burp Suite.</p>
+    <p style="margin:0;"><a href="https://github.com/Alfred252525/burp-sectivai" style="color:#7c3aed; font-weight:600; text-decoration:underline;">Visit the project page to download</a></p>
+  </footer>
+
+</div>
+
+</body>
+</html>
